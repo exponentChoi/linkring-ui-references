@@ -20,8 +20,10 @@ const parts = [
 const shots = apps.flatMap(app => app.screens.map(screen => {
   const observed = [screen.title, ...screen.parts].join(' ');
   const groups = parts.filter(([, pattern]) => pattern.test(observed)).map(([label]) => label);
-  for (const [key, refs] of Object.entries(patternReferences)) {
-    if (refs.some(ref => ref.screen === screen.id)) groups.push(patternTopics[key].name);
+  for (const [key, refs] of Object.entries(readingCases)) {
+    if (refs.some(ref => ref.screen === screen.id)) {
+      groups.push(patternTopics[key]?.name || readingTopics[key].name);
+    }
   }
   const searchable = [app.name, app.latin, app.type, screen.title, screen.stage, labels[screen.stage], ...screen.parts, ...groups, screen.note].join(' ');
   return { ...screen, app, groups, searchable: normalize(searchable) };
@@ -109,16 +111,17 @@ try {
 } catch { /* The gallery also works in browsers with storage disabled. */ }
 const paramNames = ['view','pattern','stage','market','app','part','kind','q','screen','compare'];
 const views = ['screens','patterns','apps','guide','saved'];
-const componentNames = [...new Set([...parts.map(([name])=>name), ...Object.values(patternTopics).map(topic=>topic.name)])];
+const componentNames = [...new Set([...parts.map(([name])=>name), ...Object.entries(readingTopics).map(([key,topic])=>patternTopics[key]?.name || topic.name)])];
 const sourceKinds = [...new Set(shots.map(shot => shot.kind))];
-const initial = {view:'screens',pattern:'',stage:'',market:'',app:'',part:'',kind:'',q:'',screen:'',compare:''};
+const initial = {view:'patterns',pattern:'',stage:'',market:'',app:'',part:'',kind:'',q:'',screen:'',compare:''};
 
 function decodeRoute() {
   const params = new URLSearchParams(location.search);
   const next = {...initial};
   for (const key of paramNames) if (params.has(key)) next[key] = params.get(key);
+  if (!params.has('view') && !params.has('pattern') && paramNames.some(key=>key!=='view' && params.has(key))) next.view='screens';
   if (!views.includes(next.view)) next.view = 'screens';
-  if (next.view !== 'patterns' || !Object.hasOwn(patternTopics,next.pattern)) next.pattern='';
+  if (next.view !== 'patterns' || !Object.hasOwn(readingTopics,next.pattern)) next.pattern='';
   if (!Object.hasOwn(labels,next.stage)) next.stage = '';
   if (!Object.hasOwn(markets,next.market)) next.market = '';
   if (!appById.has(next.app)) next.app = '';
@@ -136,6 +139,10 @@ function urlFor(state) {
   url.search = '';
   url.hash = '';
   for (const key of paramNames) {
+    if (key==='view' && state.view==='patterns' && (state.pattern || state.screen || state.compare)) {
+      url.searchParams.set('view','patterns');
+      continue;
+    }
     if (state[key] && state[key] !== initial[key]) url.searchParams.set(key,state[key]);
   }
   return url;
@@ -149,7 +156,7 @@ function change(patch, {method='replace', scroll=false, overlay=false} = {}) {
     // Standalone local files may have restricted history on some browsers.
     try { history[method === 'push' ? 'pushState' : 'replaceState'](historyState,'',nextUrl); } catch {}
   }
-  const dataChanged = ['view','pattern','market','app','part','stage','kind','q'].some(key => previous[key] !== route[key]);
+  const dataChanged = ['view','market','app','part','stage','kind','q'].some(key => previous[key] !== route[key]);
   if (dataChanged) { limit=pageSize; renderContent(); }
   renderOverlay();
   if (scroll) window.scrollTo({top:0,behavior:'instant'});
@@ -190,11 +197,11 @@ function actions(shot) {
     <button class="small-action save" type="button" data-action="star" data-id="${shot.id}"></button>`;
 }
 function screenCard(shot,index) {
-  return `<article class="screen-card">
-    <button type="button" class="poster" style="--mat:${shot.mat}" data-action="open" data-id="${shot.id}" aria-label="${escapeHTML(shot.app.name+' '+shot.title+' 확대')}">
+  return `<article class="screen-card" data-inspect-card="${shot.id}">
+    <button type="button" class="poster" style="--mat:${shot.mat}" data-action="inspect" data-id="${shot.id}" aria-expanded="false" aria-label="${escapeHTML(shot.app.name+' '+shot.title+' 펼치기')}">
       ${imageTag(shot,false,index<4)}<span class="open-hint" aria-hidden="true">⤢</span>
     </button>
-    <div class="card-copy">${meta(shot,true)}<h3><button type="button" class="card-title" data-action="open" data-id="${shot.id}">${escapeHTML(shot.title)}</button></h3>
+    <div class="card-copy">${meta(shot,true)}<h3><button type="button" class="card-title" data-action="inspect" aria-expanded="false" data-id="${shot.id}">${escapeHTML(shot.title)}</button></h3><p class="archive-note">${escapeHTML(shot.note)}</p>
       <div class="card-actions">${actions(shot)}</div></div>
   </article>`;
 }
@@ -218,6 +225,7 @@ function filterShots(ignoreStage=false) {
     (!query || shot.searchable.includes(query)));
 }
 function renderGrid() {
+  if (inspection && $('screen-grid').contains(inspection.cell)) closeInspection();
   const rows = results.slice(0,limit);
   const noun = route.stage ? labels[route.stage] : route.view==='saved' ? '저장한 화면' : '전체 화면';
   $('result-heading').innerHTML=`${noun}<span>${results.length}장</span>`;
@@ -251,6 +259,7 @@ function renderLibrary() {
   renderGrid();
 }
 function renderDirectory() {
+  closeDirectoryExpansion();
   if ($('directory-search').value!==route.q) $('directory-search').value=route.q;
   $('regions').innerHTML=[['','전체 지역'],...Object.entries(markets)].map(([key,label])=>`<button type="button" data-action="region" data-id="${key}" aria-pressed="${route.market===key}">${label}</button>`).join('');
   const query=normalize(route.q);
@@ -258,28 +267,28 @@ function renderDirectory() {
   $('directory-count').textContent=`서비스 ${matches.length}개`;
   $('app-grid').innerHTML=matches.length ? matches.map((app,i)=>{
     const images=app.screens.slice(0,3).map(s=>shotById.get(s.id));
-    return `<article class="app-item"><button type="button" class="app-thumbs" style="--mat:${images[0].mat}" data-action="app" data-id="${app.id}" aria-label="${escapeHTML(app.name+' 화면 보기')}">${images.map(s=>imageTag(s,false,i<3)).join('')}</button>
+    return `<article class="app-item"><button type="button" class="app-thumbs" style="--mat:${images[0].mat}" data-action="browse-app" aria-expanded="false" data-id="${app.id}" aria-label="${escapeHTML(app.name+' 화면 펼치기')}">${images.map(s=>imageTag(s,false,i<3)).join('')}</button>
       <div class="meta">${escapeHTML(markets[app.market]+' · '+app.type)}</div><h3>${escapeHTML(app.name)}${app.latin && app.name.toLowerCase()!==app.latin.toLowerCase() ? ` <small class="meta">${escapeHTML(app.latin)}</small>` : ''}</h3>
-      <p>${escapeHTML(app.why)}</p><button type="button" class="inline-link" data-action="app" data-id="${app.id}">화면 ${app.screens.length}장 보기</button></article>`
+      <p>${escapeHTML(app.why)}</p><button type="button" class="inline-link" data-action="browse-app" aria-expanded="false" data-id="${app.id}">화면 ${app.screens.length}장 펼치기</button></article>`
   }).join('') : empty('조건에 맞는 앱이 없어요','다른 이름이나 지역으로 찾아보세요.','directory-reset','전체 앱 보기');
 }
 function renderGuide() {
-  $('guide').innerHTML=`<div class="guide-head"><h2>링크링에서 먼저 비교할 선택</h2><p>각 제안의 근거가 된 화면을 함께 열 수 있어요.</p></div>
-    <div class="guide-grid">${benefits.map((item,i)=>{
-      const references=item.refs.map(id=>shotById.get(id)).filter(Boolean);
+  $('guide').innerHTML=`<div class="guide-grid">${benefits.map(item=>{
       return `<article class="guide-case"><div class="guide-top">${item.area}</div><div class="guide-body"><h3>${item.title}</h3>
         <dl><div><dt>현재 링크링</dt><dd>${item.current}</dd></div><div><dt>적용 제안</dt><dd>${item.proposal}</dd></div></dl>
-        <div class="guide-evidence"><span class="tiny-thumbs" aria-hidden="true">${references.map(s=>imageTag(s)).join('')}</span>
-        <button type="button" class="button light" data-action="guide-compare" data-id="${i}">근거 화면 ${references.length}장 비교</button></div></div></article>`
+        <div class="study-grid">${item.refs.map(id=>studyCard({screen:id})).join('')}</div></div></article>`
     }).join('')}</div>`;
 }
 function renderContent() {
+  closeInspection();
+  if (route.view!=='apps') closeDirectoryExpansion();
+  document.body.dataset.view=route.view;
   const screenView=['screens','saved'].includes(route.view);
   $('library').hidden=!screenView; $('directory').hidden=route.view!=='apps'; $('guide').hidden=route.view!=='guide';
   $('patterns').hidden=route.view!=='patterns';
   const pageCopy={
-    screens:['프로필 UI 레퍼런스','데이팅 앱에서 나를 소개하고, 상대를 알아보고, 관심을 보내는 화면을 비교하세요.'],
-    patterns:['입력과 탐색 UI','실제 서비스의 조작부를 확대해 보고, 링크링 예시에서 선택하거나 취소하면 무엇이 달라지는지 확인해 보세요.'],
+    screens:['전체 화면','앱, 화면 단계, 컴포넌트로 찾아보세요. 이미지를 누르면 그 자리에서 전체 화면과 출처가 펼쳐집니다.'],
+    patterns:['링크링 UI 레퍼런스','같은 기능을 여러 서비스에서 어떻게 풀었는지 나란히 보세요. 이미지를 누르면 그 자리에서 전체 화면이 펼쳐집니다.'],
     apps:['서비스 목록','국내외 데이팅 앱과 소개팅 신청 서비스의 이용 흐름을 살펴보세요. 성격 유형 입력을 참고한 인접 서비스도 함께 볼 수 있습니다.'],
     guide:['링크링 적용안','사진 설정부터 상호 관심까지, 현재 링크링 화면을 기준으로 정리한 디자인 제안입니다.'],
     saved:['저장한 화면','이 브라우저에서 고른 화면이에요. 나란히 비교한 화면은 링크로 공유할 수 있어요.']
@@ -287,17 +296,17 @@ function renderContent() {
   const [title,lede]=pageCopy[route.view];
   $('page-title').textContent=title; $('page-lede').textContent=lede;
   const stats=route.view==='patterns'
-    ? [['조작 유형',Object.keys(patternTopics).length],['화면 사례',new Set(Object.values(patternReferences).flat().map(ref=>ref.screen).filter(Boolean)).size]]
+    ? [['비교 주제',Object.keys(readingTopics).length],['전체 화면',shots.length]]
     : [['수록 서비스',apps.length],['수록 화면',shots.length]];
   $('totals').innerHTML=stats.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
   document.title=title+' · 링크링';
-  for (const btn of document.querySelectorAll('[data-view]')) {
+  for (const btn of document.querySelectorAll('button[data-view]')) {
     if (btn.dataset.view===route.view) btn.setAttribute('aria-current','page');
     else btn.removeAttribute('aria-current');
   }
   if (screenView) renderLibrary();
   else if (route.view==='apps') renderDirectory();
-  else if (route.view==='patterns') renderPatterns(route.pattern || defaultPattern);
+  else if (route.view==='patterns') renderReading();
   else renderGuide();
   syncActions();
 }
@@ -329,7 +338,7 @@ function dialogRefs(shot) {
 }
 function viewerSequence(shot) {
   if (route.view==='patterns') {
-    const refs=patternReferences[route.pattern || defaultPattern].map(ref=>shotById.get(ref.screen)).filter(Boolean);
+    const refs=readingCases[route.pattern || defaultPattern].map(ref=>shotById.get(ref.screen)).filter(Boolean);
     if (refs.some(ref=>ref.id===shot.id)) return refs;
   }
   return !['apps','guide'].includes(route.view) && results.some(s=>s.id===shot.id) ? results : ordered;
@@ -355,8 +364,8 @@ function renderViewer(shot) {
 function renderComparison(ids, showCrop) {
   const items=ids.map(id=>shotById.get(id));
   const topic=route.pattern || defaultPattern;
-  const refs=new Map(route.view==='patterns' ? patternReferences[topic].map(ref=>[ref.screen,ref]) : []);
-  const hasCloseups=ids.every(id=>refs.has(id));
+  const refs=new Map(route.view==='patterns' ? readingCases[topic].map(ref=>[ref.screen,ref]) : []);
+  const hasCloseups=ids.every(id=>refs.get(id)?.crop);
   const closeups=hasCloseups && (showCrop ?? (topic!=='home'));
   $('comparison').innerHTML=`<div class="dialog-bar"><h2 id="compare-title">화면 ${ids.length}장 나란히 비교</h2><div class="compare-bar-actions"><button type="button" class="button light" data-action="copy">비교 링크 복사</button><button type="button" class="icon-button" data-action="close" aria-label="비교 닫기">×</button></div></div>
     ${hasCloseups?`<div class="compare-detail-mode"><button type="button" class="crop-switch" data-compare-crop aria-pressed="${closeups}">${closeups?'전체 화면으로 비교':'조작부 확대로 비교'}</button></div>`:''}
@@ -424,9 +433,10 @@ function pick(id) {
   else {toast('한 번에 세 장까지 비교할 수 있어요. 선택한 화면 하나를 해제하세요.');return;}
   syncActions();
 }
-async function copyLink() {
+async function copyLink(state=route,hash='') {
   const url=new URL(document.querySelector('link[rel="canonical"]').href);
-  url.search=urlFor(route).search;
+  url.search=urlFor(state).search;
+  url.hash=hash;
   try {
     await navigator.clipboard.writeText(url.href); toast('공유 링크를 복사했어요.');
   } catch {
@@ -446,12 +456,13 @@ document.addEventListener('click',event=>{
   if (button.dataset.view) {menuView(button.dataset.view);return;}
   const {action,id}=button.dataset;
   switch (action) {
+    case 'inspect': inspectScreen(button); break;
+    case 'browse-app': browseDirectory(button); break;
     case 'open': openOverlay({screen:id},button); break;
     case 'close': closeOverlay(); break;
     case 'prev': moveShot(-1); break;
     case 'next': moveShot(1); break;
     case 'stage': change({stage:id}); break;
-    case 'pattern-compare': openOverlay({compare:id},button); break;
     case 'region': change({market:id}); break;
     case 'directory-reset': menuView('apps'); break;
     case 'all': menuView('screens'); break;
@@ -460,7 +471,6 @@ document.addEventListener('click',event=>{
     case 'star': star(id); break;
     case 'pick': pick(id); break;
     case 'app': showApp(id); break;
-    case 'guide-compare': openOverlay({compare:benefits[Number(id)].refs.join(',')},button); break;
   }
 });
 $('search').addEventListener('input',event=>change({q:event.target.value}));
@@ -482,7 +492,15 @@ $('load-more').addEventListener('click',()=>{
   newCard?.scrollIntoView({block:'nearest'});
 });
 $('clear-compare').addEventListener('click',()=>{selected=[];syncActions();});
-$('open-compare').addEventListener('click',event=>{if(selected.length>=2)openOverlay({compare:selected.join(',')},event.currentTarget);});
+$('open-compare').addEventListener('click',event=>{
+  if (selected.length<2) return;
+  const patch={compare:selected.join(',')};
+  if (route.view==='patterns') {
+    const match=Object.keys(readingCases).find(key=>selected.every(id=>readingCases[key].some(ref=>ref.screen===id)));
+    if (match) patch.pattern=match;
+  }
+  openOverlay(patch,event.currentTarget);
+});
 for (const dialog of [$('viewer'),$('comparison')]) {
   dialog.addEventListener('cancel',event=>{event.preventDefault();closeOverlay();});
   dialog.addEventListener('click',event=>{
@@ -507,10 +525,15 @@ document.addEventListener('error',event=>{
 },true);
 window.addEventListener('popstate',()=>{
   const next=decodeRoute();
-  const changedContent=['view','pattern','market','app','part','stage','kind','q'].some(key=>next[key]!==route[key]);
+  const previous=route;
+  const changedContent=['view','market','app','part','stage','kind','q'].some(key=>next[key]!==route[key]);
   route=next;
   if(changedContent) {limit=pageSize;renderContent();}
   renderOverlay();
+  if (route.view==='patterns' && !route.screen && !route.compare && (route.pattern!==previous.pattern || changedContent)) {
+    if (route.pattern) followReadingAddress();
+    else window.scrollTo({top:0,behavior:'instant'});
+  }
 });
 window.addEventListener('storage',event=>{
   if(event.key!==saveKey && event.key!==null) return;
@@ -520,9 +543,13 @@ window.addEventListener('storage',event=>{
     if(route.view==='saved') renderLibrary(); else syncActions();
   } catch {}
 });
+window.addEventListener('hashchange',()=>{
+  if (route.view==='patterns' && !route.screen && !route.compare && location.hash.startsWith('#case-')) followReadingAddress();
+});
 const mobileFilters=window.matchMedia('(max-width:740px)');
 function fitFilters(){ $('more-filters').open=!mobileFilters.matches; }
 fitFilters();
 mobileFilters.addEventListener('change',fitFilters);
 renderContent();
 renderOverlay();
+if (route.view==='patterns' && (route.pattern || location.hash.startsWith('#case-')) && !route.screen && !route.compare) followReadingAddress();

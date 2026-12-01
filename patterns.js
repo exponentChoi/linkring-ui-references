@@ -1,6 +1,5 @@
 'use strict';
 
-const defaultPattern = 'mbti';
 const patternTopics = {
   mbti: {name:'MBTI 선택', group:'프로필 입력', context:'프로필 편집', title:'내 MBTI는 어떻게 입력할까?', tip:'페어즈는 휠을 돌려 유형을 고르고, 애프팅은 네 글자를 직접 씁니다. 링크링 예시에서는 16개 버튼 중 하나를 누르면 프로필 행의 값이 바뀝니다.', mount:mountMbti},
   birthday: {name:'생년월일과 만 나이', group:'프로필 입력', context:'가입 시연', title:'생년월일을 만 나이로 표시하기', tip:'출생연도 한 칸, 일·월·연도 세 칸, 계산한 나이를 확인하는 화면을 비교해 보세요. 링크링 예시는 날짜 선택과 숫자 입력을 시연하며, 회원 프로필에는 본인 확인 때 받은 생년월일을 씁니다.', mount:mountBirthday},
@@ -14,116 +13,14 @@ const patternTopics = {
   tabs: {name:'하단 탭바', group:'홈과 이동', context:'링크링', title:'현재 탭과 새 활동을 어떻게 표시할까?', tip:'블릿은 현재 탭을 진하게 표시하고, 힌지는 받은 관심 수를 하트 옆에 붙입니다. 링크링 예시에서 채팅을 읽고 투데이로 돌아와 보던 카드가 유지되는지 확인해 보세요.', mount:mountTabs}
 };
 
-function renderPatterns(key) {
-  const topic=patternTopics[key];
-  const groups=[...new Set(Object.values(patternTopics).map(item=>item.group))];
-  const members=group=>Object.entries(patternTopics).filter(([,item])=>item.group===group);
-  $('patterns').innerHTML=`<div class="pattern-layout">
-    <aside class="pattern-index" aria-label="조작 유형">
-      <nav class="pattern-desktop" aria-label="유형별 보기">${groups.map(group=>`<div class="pattern-group"><h2>${group}</h2>${members(group).map(([id,item])=>`<a href="?view=patterns&amp;pattern=${id}" data-pattern-link="${id}" ${id===key?'aria-current="page"':''}>${item.name}</a>`).join('')}</div>`).join('')}</nav>
-      <label class="pattern-mobile">조작 유형<select id="pattern-select">${groups.map(group=>`<optgroup label="${group}">${members(group).map(([id,item])=>`<option value="${id}" ${id===key?'selected':''}>${item.name}</option>`).join('')}</optgroup>`).join('')}</select></label>
-    </aside>
-    <div class="pattern-body"><header class="pattern-heading"><div><h2>${topic.title}</h2><p>${topic.tip}</p></div>
-      <button type="button" class="small-action topic-copy" data-action="copy">주제 링크 복사</button></header>
-      <nav class="pattern-jumps" aria-label="이 주제 안에서 이동"><a href="#evidence-caption">실제 사례 보기 ↓</a><a href="#demo-caption">직접 눌러보기 ↓</a></nav>
-      <div class="pattern-columns">
-        <section class="evidence-section" aria-labelledby="evidence-caption"><div class="section-label"><h3 id="evidence-caption" tabindex="-1">실제 서비스 사례</h3><span class="meta" id="ref-count"></span></div>
-          <div id="evidence-nav" class="evidence-nav" role="group" aria-label="사례 선택"></div><div id="evidence-panel"></div>
-          <div id="evidence-compare"></div><div id="evidence-guides"></div>
-        </section>
-        <section class="example-section" aria-labelledby="demo-caption"><div class="section-label"><h3 id="demo-caption" tabindex="-1">링크링 조작 예시</h3><button type="button" class="quiet" id="demo-reset">다시 해보기</button></div>
-          <div class="demo-device"><div class="device-bar"><span class="rings" aria-hidden="true"></span><strong>${topic.context}</strong></div>
-            <div id="demo-stage" class="demo-stage"></div></div>
-        </section>
-      </div></div></div>`;
-  const mount=()=>topic.mount($('demo-stage'));
-  mount();
-  $('demo-reset').addEventListener('click',()=>{mount();toast('예시를 초기 상태로 돌렸어요.');});
-  $('pattern-select').addEventListener('change',event=>{
-    change({pattern:event.target.value},{method:'push'});
-    $('pattern-select').focus({preventScroll:true});
-  });
-  $('patterns').querySelector('.pattern-desktop').addEventListener('click',event=>{
-    const link=event.target.closest('[data-pattern-link]');
-    if (!link || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    change({pattern:link.dataset.patternLink},{method:'push'});
-    $('patterns').querySelector('.pattern-desktop [aria-current]').focus({preventScroll:true});
-  });
-  mountEvidence(key);
-}
 function evidencePicture(media,title) {
   return `<span class="picture-plane" style="--ratio:${media.w/media.h}"><img src="${escapeHTML(media.src)}" alt="${escapeHTML(title)}" width="${media.w}" height="${media.h}" decoding="async">
     ${Number.isFinite(media.x) ? `<span class="touch-point" aria-hidden="true" style="left:${media.x}%;top:${media.y}%"></span>` : ''}</span>`;
 }
-function mountEvidence(key) {
-  const refs=patternReferences[key];
-  let position=0;
-  let detail=key!=='home';
-  let markVisible=true;
-  $('ref-count').textContent=refs.length+'개 사례';
-  $('evidence-nav').innerHTML=refs.map((ref,index)=>{
-    const name=shotById.get(ref.screen).app.name;
-    const duplicates=refs.filter(other=>shotById.get(other.screen).app.name===name);
-    const suffix=duplicates.length>1?' '+(duplicates.indexOf(ref)+1):'';
-    return `<button type="button" data-ref="${index}">${escapeHTML(name+suffix)}</button>`;
-  }).join('');
-  mountEvidenceCompare(refs);
-  const guides=patternGuides[key] || [];
-  $('evidence-guides').innerHTML=guides.map(guide=>`<details class="text-guide"><summary>${escapeHTML(guide.brand)} 공식 도움말로 보는 조작 경로</summary><p>${escapeHTML(guide.note)}</p>${safeLink(guide.page,guide.title)}</details>`).join('');
-  function paint() {
-    const ref=refs[position], shot=shotById.get(ref.screen);
-    const clipped=detail && ref.crop;
-    const media=clipped ? ref.crop : {src:shot.full,w:shot.width,h:shot.height,x:ref.x,y:ref.y};
-    [...$('evidence-nav').children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===position)));
-    $('evidence-panel').innerHTML=`<article class="evidence-card">
-      <div class="evidence-caption"><span>${escapeHTML(shot.app.name)}${shot.app.type.includes('인접 사례')?' (인접 사례)':''} <i> / </i> ${escapeHTML(shot.kind)}</span>
-        <button type="button" class="crop-switch" data-crop aria-pressed="${Boolean(clipped)}">${clipped?'전체 화면 보기':'조작부 확대'}</button></div>
-      <button class="evidence-picture" type="button" data-whole="${!clipped}" data-action="open" data-id="${shot.id}" aria-label="${escapeHTML(shot.app.name+' '+ref.title+' 전체 화면 확대')}" style="--mat:${shot.mat}">
-        ${evidencePicture(media,ref.title+(clipped?' 조작부 확대':''))}</button>
-      <div class="evidence-text"><h4>${escapeHTML(ref.title)}</h4><p>${escapeHTML(ref.note)}</p>
-        ${ref.target ? `<button type="button" class="target-key" data-marker aria-pressed="${markVisible}"><i aria-hidden="true"></i>위치 표시 <span>${escapeHTML(ref.target)}</span></button>` : ''}
-        <div class="evidence-links">${safeLink(ref.page,'화면 출처')}${ref.behaviorPage ? safeLink(ref.behaviorPage,'공식 이용 안내') : ''}<button type="button" class="inline-link" data-action="open" data-id="${shot.id}">전체 화면 확대</button></div>
-      </div></article>`;
-    const marker=$('evidence-panel').querySelector('.touch-point');
-    if (marker) {
-      marker.hidden=!markVisible;
-      const toggle=$('evidence-panel').querySelector('[data-marker]');
-      toggle.onclick=()=>{
-        markVisible=!markVisible;marker.hidden=!markVisible;toggle.setAttribute('aria-pressed',String(markVisible));
-      };
-    }
-    $('evidence-panel').querySelector('[data-crop]').addEventListener('click',()=>{
-      detail=!detail;paint();$('evidence-panel').querySelector('[data-crop]').focus({preventScroll:true});
-    });
-  }
-  $('evidence-nav').addEventListener('click',event=>{
-    const button=event.target.closest('[data-ref]');
-    if (button) {position=Number(button.dataset.ref);paint();}
-  });
-  paint();
-}
-function mountEvidenceCompare(refs) {
-  const panel=$('evidence-compare');
-  const first=refs.slice(0,3).map(ref=>ref.screen);
-  const compare=`<button type="button" class="button light ref-compare" data-action="pattern-compare" data-id="${first.join(',')}">${first.length}개 화면 나란히 비교</button>`;
-  if (refs.length<=2) { panel.innerHTML=compare; return; }
-  panel.innerHTML=`<details class="compare-settings"><summary>비교할 사례 고르기</summary><fieldset><legend>화면 2~3개 선택</legend>${refs.map((ref,index)=>`<label><input type="checkbox" value="${ref.screen}" ${index<3?'checked':''}>${escapeHTML(shotById.get(ref.screen).app.name)}</label>`).join('')}</fieldset></details>${compare}`;
-  const inputs=[...panel.querySelectorAll('input')],button=panel.querySelector('button');
-  function update() {
-    const chosen=inputs.filter(input=>input.checked);
-    for (const input of inputs) input.disabled=!input.checked && chosen.length===3;
-    button.disabled=chosen.length<2;
-    button.dataset.id=chosen.map(input=>input.value).join(',');
-    button.textContent=chosen.length+'개 화면 나란히 비교';
-  }
-  panel.addEventListener('change',update);
-  update();
-}
 function patternViewerNote(key,id) {
-  const ref=patternReferences[key].find(item=>item.screen===id);
-  if (!ref) return '';
-  return `<div class="detail-block"><h4>${escapeHTML(patternTopics[key].name)} 관찰</h4><p>${escapeHTML(ref.evidence || ref.note)}</p>${ref.behaviorPage ? safeLink(ref.behaviorPage,'공식 이용 안내') : ''}</div>`;
+  const ref=readingCases[key].find(item=>item.screen===id);
+  if (!ref?.evidence && !ref?.note) return '';
+  return `<div class="detail-block"><h4>${escapeHTML(readingTopics[key].name)} 관찰</h4><p>${escapeHTML(ref.evidence || ref.note)}</p>${ref.behaviorPage ? safeLink(ref.behaviorPage,'공식 이용 안내') : ''}</div>`;
 }
 
 function appliedValue(label,value) {
