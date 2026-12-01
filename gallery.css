@@ -1,0 +1,108 @@
+/* The two primary views share a selector and a continuous screenshot gallery. */
+:root {--mast-height:66px}
+.masthead {position:sticky;top:0;z-index:4}
+.header-inner {min-height:var(--mast-height);gap:clamp(22px,4.5vw,64px)}
+.primary-nav {gap:4px;align-items:center}
+.primary-nav a {display:flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:.98rem;font-weight:650;letter-spacing:-.035em}
+.primary-nav a:hover {background:#f6f3f9;color:var(--ink)}
+.primary-nav a[aria-current=page] {color:var(--purple);background:var(--pale)}
+.footer-links {display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 18px}
+.visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.browse-shell {display:grid;grid-template-columns:clamp(200px,18.3vw,255px) minmax(0,1fr);gap:clamp(22px,3.2vw,48px);min-height:calc(100dvh - var(--mast-height));align-items:start}
+.browse-rail {position:sticky;top:var(--mast-height);display:flex;flex-direction:column;min-height:0;max-height:calc(100dvh - var(--mast-height));padding:27px 18px 16px 0;border-right:1px solid var(--line)}
+.chooser-label {display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+.chooser-label h2 {font-size:1.03rem;font-weight:740;letter-spacing:-.035em}
+.chooser-label>span {font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#chooser-body {display:flex;flex-direction:column;min-height:0;gap:8px}
+.browse-search {width:100%;min-height:41px}
+#browse-region-field select {height:37px;font-size:.88rem}
+#browse-options {overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d8d0df transparent;min-height:0;padding:3px 4px 5px 0}
+.gallery-choice {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;padding:7px 10px;color:#423848;line-height:1.45;font-size:.94rem;letter-spacing:-.025em;text-decoration:none;border-radius:7px}
+.gallery-choice:hover {background:#f1edf5;color:var(--ink)}
+.gallery-choice[aria-current] {color:var(--purple);background:var(--pale);font-weight:720}
+.choice-count {font:inherit;font-size:.79rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.gallery-choice[aria-current] .choice-count {color:inherit}
+.style-group+.style-group {margin-top:18px}
+.style-group h3 {color:var(--muted);font-size:.82rem;font-weight:650;margin:8px 10px 3px}
+.chooser-empty {font-size:.92rem;color:var(--muted);padding:9px 3px}
+.chooser-empty button {padding:6px 0;color:var(--purple);text-decoration:underline}
+.mobile-chooser {display:none}
+.browse-results {min-width:0;padding:clamp(22px,2.5vw,36px) 0 22px}
+.gallery-head {display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.gallery-head h1 {font-size:clamp(1.9rem,3.1vw,3rem);line-height:1.15;letter-spacing:-.06em}
+#gallery-title:focus:not(:focus-visible) {outline:0}
+#gallery-meta {margin-top:7px;color:var(--muted);font-size:.94rem}
+.gallery-size {display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;min-height:37px;border:1px solid var(--line);border-radius:8px;padding:6px 11px;background:white;color:var(--muted);font-size:.87rem;font-weight:620}
+.gallery-size:hover,.gallery-size[aria-pressed=true] {color:var(--purple);border-color:#c8b6e4}
+.size-icon {width:13px;height:13px;display:inline-block;border:1.5px solid currentColor;border-radius:2px}
+.gallery-size[aria-pressed=true] .size-icon {background:linear-gradient(to right,transparent 44%,currentColor 45%,currentColor 55%,transparent 56%),linear-gradient(to bottom,transparent 44%,currentColor 45%,currentColor 55%,transparent 56%)}
+.browse-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;gap:25px clamp(10px,1.25vw,19px)}
+.gallery-card {--card-span:2;grid-column:span var(--card-span);min-width:0}
+.gallery-card.wide-original {--card-span:3}
+.browse-grid.large {grid-template-columns:repeat(2,minmax(0,1fr))}
+.large .gallery-card {--card-span:1}
+.large .gallery-card.wide-original {--card-span:2}
+.gallery-picture {position:relative;display:block;width:100%;aspect-ratio:clamp(.66,var(--media-ratio),2.6);max-height:530px;padding:0;overflow:hidden;border:1px solid #22182e16;border-radius:12px;background:color-mix(in srgb,var(--mat) 30%,#f2eff5);cursor:zoom-in}
+.gallery-picture:hover,.gallery-picture[aria-expanded=true] {border-color:#af97d1}
+.gallery-original,.gallery-picture .study-frame {position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:8px;container-type:size}
+.gallery-original img {display:block;width:100%;height:100%;object-fit:contain}
+.gallery-picture .study-frame {border-radius:0;background:transparent}
+.gallery-picture .study-window {width:min(100%,calc(100cqh * var(--ratio)))}
+.gallery-picture .study-expand {display:none}
+body[data-view=styles] .gallery-picture {aspect-ratio:clamp(.95,var(--media-ratio),2.8)}
+.large .gallery-picture {max-height:750px}
+.gallery-caption {padding:9px 2px 0}
+.gallery-byline {font-size:.81rem;line-height:1.5;color:var(--muted)}
+.gallery-byline a {color:var(--purple);text-decoration:none;font-weight:680}
+.gallery-byline a:hover {text-decoration:underline}
+.gallery-caption h2 {margin:2px 0 0;font-size:clamp(1rem,1.16vw,1.17rem);letter-spacing:-.04em;line-height:1.44;font-weight:680}
+#gallery-support:not(:empty) {border-top:1px solid var(--line);margin-top:27px;padding-top:15px}
+.gallery-demo>summary {width:fit-content;cursor:pointer;color:var(--purple);font-size:.93rem;font-weight:630;padding:7px 0}
+.gallery-demo .practice {margin-top:7px}
+#gallery-support .text-guide {font-size:.9rem}
+@media(max-width:1040px) {
+  .browse-shell {grid-template-columns:183px minmax(0,1fr);gap:21px}
+  .browse-rail {padding-right:12px}
+  .browse-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-card {--card-span:1}
+  .gallery-card.wide-original {--card-span:2}
+  .browse-grid.large {grid-template-columns:1fr}
+  .large .gallery-card.wide-original {--card-span:1}
+}
+@media(max-width:760px) {
+  :root {--mast-height:92px}
+  .header-inner {gap:0 14px;min-height:var(--mast-height);flex-wrap:wrap}
+  .brand {margin-block:12px}
+  .saved-link {min-height:33px;margin-block:4px}
+  .primary-nav {order:3;width:100%;min-height:38px;align-items:stretch;gap:6px;padding:0 0 6px}
+  .primary-nav a {min-height:35px;padding:5px 12px;font-size:.93rem}
+  .browse-shell {display:block;min-height:calc(100dvh - var(--mast-height))}
+  .browse-rail {padding:8px 0;background:var(--paper);top:var(--mast-height);z-index:2;border-right:0;border-bottom:1px solid var(--line);min-height:0;max-height:none}
+  .chooser-label {display:none}
+  .mobile-chooser {display:flex;align-items:center;gap:8px}
+  #chooser-toggle {display:inline-flex;align-items:center;gap:3px;flex:none;min-height:35px;padding:6px 10px;border:1px solid #ccc3d3;border-radius:7px;background:#fff;color:var(--ink);font-size:.88rem;font-weight:650;white-space:nowrap}
+  #chooser-toggle[aria-expanded=true] .chevron {transform:rotate(225deg)}
+  #quick-choices {display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;min-width:0}
+  #quick-choices::-webkit-scrollbar {display:none}
+  #quick-choices .gallery-choice {white-space:nowrap;font-size:.87rem;border:1px solid var(--line);min-height:34px;padding:5px 10px}
+  #quick-choices .gallery-choice[aria-current] {border-color:#ccb6ea}
+  #chooser-body {display:none}
+  .choosing #chooser-body {display:flex;padding:10px 0 3px}
+  .choosing #quick-choices {visibility:hidden}
+  #browse-options {max-height:min(42dvh,355px)}
+  .browse-search {width:100%;max-width:none}
+  .gallery-choice {min-height:42px}
+  .browse-results {padding-top:19px}
+  .gallery-head {margin-bottom:14px;gap:8px}
+  .gallery-head h1 {font-size:clamp(1.6rem,5.8vw,2.1rem)}
+  #gallery-meta {margin-top:4px;font-size:.85rem}
+  .gallery-size {padding:5px 8px;min-height:33px;font-size:.82rem}
+  .browse-grid {gap:19px 10px}
+  .gallery-original,.gallery-picture .study-frame {padding:4px}
+  .gallery-picture {border-radius:8px}
+  body[data-view=styles] .gallery-picture {aspect-ratio:clamp(.75,var(--media-ratio),2)}
+  .gallery-caption {padding:6px 1px 0}
+  .gallery-caption h2 {font-size:.96rem;line-height:1.42}
+  .gallery-byline {font-size:.78rem}
+  #browse-grid .inline-inspector {scroll-margin-top:72px}
+}

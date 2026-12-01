@@ -1,27 +1,26 @@
 'use strict';
 
-const defaultPattern = 'home';
 const readingTopics = {
-  home: {name:'추천 홈', group:'탐색과 반응', title:'추천을 한 장씩 열까, 여러 명을 훑어볼까?', lead:'오늘 소개할 인원이 정해져 있다면 은하수다방부터 보세요. 바두와 러브레터에서는 한눈에 볼 수 있는 사람 수와 정보량을 비교할 수 있습니다.', first:['eundabang-ux-home','badoo-1','loveletter-1']},
-  preview: {name:'프로필 편집과 미리보기', group:'탐색과 반응', title:'상대에게 보일 프로필을 어디에서 확인할까?', lead:'편집하다가 공개 모습을 확인하는 흐름은 힌지와 필드를, 프로필에서 고칠 항목을 바로 찾는 흐름은 커피한잔을 보세요.', first:['hinge-1','feeld-1','coffee-hanjan-1']},
-  button: {name:'관심 보내기', group:'탐색과 반응', title:'하트를 누르면 바로 보낼까, 한 번 더 확인할까?', lead:'관심을 보내는 순간은 힌지에서, 누른 뒤 버튼이 어떻게 바뀌는지는 위드와 오미아이에서 비교해 보세요.', first:['hinge-4','with-jp-2','omiai-ux-button']},
-  tabs: {name:'하단 탭바', group:'탐색과 반응', title:'현재 위치와 새 소식을 탭바에 어떻게 표시할까?', lead:'블릿은 현재 탭의 아이콘과 글자를 진하게 표시합니다. 코코의 캡슐 강조와 힌지의 받은 관심 배지를 함께 보세요.', first:['bleet-1','coco-2','hinge-ux-tabs']},
-  photos: {name:'프로필 사진', group:'프로필 구성', title:'첫 사진과 비어 있는 사진 칸을 어떻게 보여줄까?', lead:'어떤 사진이 대표인지 보려면 오미아이와 타이미를, 무엇을 올릴지 알려주는 빈칸을 보려면 오미를 참고하세요.', first:['omiai-1','omi-1','taimi-1']},
-  interests: {name:'공통 취향', group:'프로필 구성', title:'두 사람의 공통점을 어디에 놓을까?', lead:'함께 좋아하는 취미를 먼저 보여주는 위피에서 시작해, 위드의 공통점 개수와 매치의 관심사별 묶음을 비교해 보세요.', first:['wippy-1','with-jp-1','match-3']},
-  answers: {name:'자기소개와 문답', group:'프로필 구성', title:'질문과 답을 어떤 호흡으로 읽게 할까?', lead:'답을 주제별 카드로 묶는 윌유, 한 질문 아래 긴 글을 읽는 튤립, 사진과 답을 함께 읽는 범블을 나란히 보세요.', first:['willu-2','tulip-2','bumble-2']},
-  mbti: {name:'MBTI', group:'입력과 선택', title:'MBTI 네 글자를 쓰게 할까, 고르게 할까?', lead:'페어즈는 유형 전체를 고르고, 애프팅은 네 글자를 직접 쓰며, 너 T야?ㅋㅋ는 글자 쌍마다 하나씩 고릅니다. 사용자가 자기 유형을 얼마나 기억해야 하는지 비교해 보세요.', first:['pairs-ux-mbti','afting-ux-mbti','rutmbti-ux-mbti']},
-  birthday: {name:'생일과 나이', group:'입력과 선택', title:'나이를 알려면 어디까지 입력받아야 할까?', lead:'이밤은 출생연도 한 칸, 챕터 2는 날짜 세 칸을 사용합니다. 계산된 나이를 확인하거나 고치는 단계는 시퀄에서 보세요.', first:['ibam-ux-birthday','chapter2-ux-birthday','sequel-ux-birthday']},
-  number: {name:'키와 숫자', group:'입력과 선택', title:'정확한 숫자를 쓸까, 구간을 고를까?', lead:'시그널 소개팅은 필수인 키와 선택 가능한 몸무게를 나란히 둡니다. 챕터 2는 자기 키가 속한 구간을 고르게 합니다.', first:['signalssum-ux-number','chapter2-ux-number']},
-  range: {name:'선호 나이 범위', group:'입력과 선택', title:'최소·최대 나이를 어디에서 읽고 바꿀까?', lead:'시퀄은 손잡이 위에 범위를, 팩터는 항목 오른쪽에 범위를 표시합니다. 각 끝값에 단위를 붙이는 예는 샤디닷컴에서 보세요.', first:['sequel-ux-range','paktor-2','shaadi-1']},
-  single: {name:'라디오 버튼', group:'입력과 선택', title:'하나만 고를 수 있다는 것을 어떻게 보여줄까?', lead:'힌지의 원형 버튼, 프루츠의 강조 테두리, 틴더의 그림 타일을 비교하세요. 같은 단일 선택도 눌러야 할 영역의 크기가 다릅니다.', first:['hinge-ux-single','fruitz-1','tinder-1']},
-  multi: {name:'체크박스', group:'입력과 선택', title:'여러 개를 선택한 상태는 어떻게 읽힐까?', lead:'사각 체크박스는 힌지, 선택 개수 제한은 렉스, 질문 목록에서 고른 답만 강조하는 방식은 튤립을 보세요.', first:['hinge-ux-multi','lex-1','tulip-1']},
-  picker: {name:'선택 상자와 시트', group:'입력과 선택', title:'고르는 순간과 적용하는 순간을 나눌까?', lead:'힌지는 고른 뒤 적용하고 오미아이는 하단 목록에서 할 일을 고릅니다. 은하수다방은 설명 옆에 행별 선택 버튼을 둡니다.', first:['hinge-ux-picker','omiai-2','eundabang-ux-picker']}
+  home: {name:'추천 홈', examples:['eundabang-ux-home','badoo-1','loveletter-1']},
+  preview: {name:'프로필 편집과 미리보기', examples:['hinge-1','feeld-1','coffee-hanjan-1']},
+  button: {name:'관심 보내기', examples:['hinge-4','with-jp-2','omiai-ux-button']},
+  tabs: {name:'하단 탭바', examples:['bleet-1','coco-2','hinge-ux-tabs']},
+  photos: {name:'프로필 사진', examples:['omiai-1','omi-1','taimi-1']},
+  interests: {name:'공통 취향', examples:['wippy-1','with-jp-1','match-3']},
+  answers: {name:'자기소개와 문답', examples:['willu-2','tulip-2','bumble-2']},
+  mbti: {name:'MBTI', examples:['pairs-ux-mbti','afting-ux-mbti','rutmbti-ux-mbti']},
+  birthday: {name:'생일과 나이', examples:['ibam-ux-birthday','chapter2-ux-birthday','sequel-ux-birthday']},
+  number: {name:'키와 숫자', examples:['signalssum-ux-number','chapter2-ux-number']},
+  range: {name:'선호 나이 범위', examples:['sequel-ux-range','paktor-2','shaadi-1']},
+  single: {name:'라디오 버튼', examples:['hinge-ux-single','fruitz-1','tinder-1']},
+  multi: {name:'체크박스', examples:['hinge-ux-multi','lex-1','tulip-1']},
+  picker: {name:'선택 상자와 시트', examples:['hinge-ux-picker','omiai-2','eundabang-ux-picker']}
 };
 
 const readingCases = Object.fromEntries(Object.entries(readingTopics).map(([key, topic]) => {
   const refs = patternReferences[key] || [];
-  const first = topic.first.map(screen => refs.find(ref => ref.screen === screen) || {screen});
-  return [key, [...first, ...refs.filter(ref => !topic.first.includes(ref.screen))]];
+  const first = topic.examples.map(screen => refs.find(ref => ref.screen === screen) || {screen});
+  return [key, [...first, ...refs.filter(ref => !topic.examples.includes(ref.screen))]];
 }));
 
 // Captions describe the visible difference to look for before opening a full screen.
@@ -86,16 +85,16 @@ const layoutStudies = {
 
 const evidenceByScreen=new Map(Object.values(patternReferences).flat().map(ref=>[ref.screen,ref]));
 
-function studyCard(ref, topic = '', index = 0) {
+function studyCard(ref) {
   const shot = shotById.get(ref.screen);
   const layout = layoutStudies[shot.id];
   const label = layout?.label || controlCaptions[shot.id]?.[0] || ref.title || shot.title;
   const caption = layout?.caption || controlCaptions[shot.id]?.[1] || ref.note || shot.note;
   const adjacent = shot.app.type.includes('인접 사례') ? ' · 인접 사례' : '';
-  return `<article class="study-card" data-inspect-card="${shot.id}" data-topic="${topic}">
+  return `<article class="study-card" data-inspect-card="${shot.id}">
     <div class="study-byline"><strong>${escapeHTML(shot.app.name)}</strong><span>${escapeHTML(markets[shot.app.market]+adjacent)}</span></div>
     <button type="button" class="study-trigger" data-action="inspect" data-id="${shot.id}" aria-expanded="false" aria-label="${escapeHTML(shot.app.name+' '+label+' 전체 화면 펼치기')}">
-      ${studyImage(shot, evidenceByScreen.get(shot.id) || ref, layout?.box, label, topic === defaultPattern && index < 3)}
+      ${studyImage(shot, evidenceByScreen.get(shot.id) || ref, layout?.box, label, false)}
       <span class="study-label">${escapeHTML(label)}</span>
     </button>
     <p class="study-caption">${escapeHTML(caption)}</p>
@@ -113,146 +112,21 @@ function studyImage(shot, ref, box, label, eager) {
     <span class="study-expand" aria-hidden="true">⤢</span></span>`;
 }
 
-function readingSection(key, topic) {
-  const refs = readingCases[key];
-  const extra = refs.length-topic.first.length;
-  const guides = patternGuides[key] || [];
-  return `<section class="reading-section" id="topic-${key}" data-reading="${key}" aria-labelledby="title-${key}">
-    <header class="reading-head"><div><h2 id="title-${key}" tabindex="-1">${escapeHTML(topic.title)}</h2><p>${escapeHTML(topic.lead)}</p></div></header>
-    <div class="study-grid" data-study-grid>${refs.slice(0,topic.first.length).map((ref,i)=>studyCard(ref,key,i)).join('')}</div>
-    <div class="reading-tools">
-      ${extra ? `<button type="button" class="other-studies" data-more-studies="${key}" aria-expanded="false">다른 사례 ${extra}개 펼치기</button>` : ''}
-      ${patternTopics[key] ? `<button type="button" class="try-demo" data-demo="${key}" aria-controls="practice-${key}" aria-expanded="false">링크링 예시 눌러보기</button>` : ''}
-      <button type="button" class="topic-copy" data-copy-topic="${key}">주제 링크 복사</button></div>
-    ${patternTopics[key] ? `<div class="practice" id="practice-${key}" hidden></div>` : ''}
-    ${guides.map(guide=>`<details class="text-guide"><summary>${escapeHTML(guide.brand)} 공식 도움말로 보는 조작 경로</summary><p>${escapeHTML(guide.note)}</p>${safeLink(guide.page,guide.title)}</details>`).join('')}
-  </section>`;
-}
-
-function renderReading() {
-  if ($('patterns').childElementCount) return;
-  const entries = Object.entries(readingTopics);
-  const groups = [...new Set(entries.map(([,topic])=>topic.group))];
-  function navigation() {
-    return groups.map(group=>{
-      const links=entries.filter(([,topic])=>topic.group===group).map(([key,topic])=>topicLink(key,topic.name));
-      return `<div class="reading-group"><h3>${group}</h3>${links.join('')}</div>`;
-    }).join('');
-  }
-  function topicLink(key,label) {
-    return `<a href="?view=patterns&amp;pattern=${key}" data-jump="${key}">${escapeHTML(label)}</a>`;
-  }
-  $('patterns').innerHTML=`<div class="reading-layout"><aside class="reading-index">
-    <nav aria-label="비교할 주제" class="reading-desktop">${navigation()}<button type="button" class="reading-top" data-reading-top>자료실 처음으로</button></nav>
-    <div class="reading-mobile"><nav aria-label="바로 볼 주제">${topicLink('home','추천 홈')}${topicLink('preview','프로필 편집')}${topicLink('mbti','MBTI')}</nav>
-      <details id="mobile-topics"><summary>전체 주제</summary><nav aria-label="전체 비교 주제">${navigation()}<button type="button" class="reading-top" data-reading-top>자료실 처음으로</button></nav></details></div></aside>
-    <div class="reading-list">${entries.map(([key,topic])=>readingSection(key,topic)).join('')}</div></div>`;
-  $('patterns').addEventListener('click',event=>{
-    const node=event.target.closest('button,a');
-    if (!node) return;
-    if (node.dataset.jump && !event.altKey && !event.metaKey && !event.shiftKey && !event.ctrlKey) {
-      event.preventDefault();jumpToReading(node.dataset.jump);
-    } else if (node.dataset.moreStudies) {
-      toggleStudies(node);
-    } else if (node.dataset.demo) {
-      togglePractice(node);
-    } else if (node.dataset.copyTopic) {
-      copyLink({...initial,view:'patterns',pattern:node.dataset.copyTopic});
-    } else if (node.hasAttribute('data-reading-top')) {
-      $('mobile-topics').open=false;menuView('patterns');$('page-title').focus({preventScroll:true});
-    }
-  });
-  $('mobile-topics').addEventListener('keydown',event=>{
-    if (event.key==='Escape') {$('mobile-topics').open=false;$('mobile-topics').querySelector('summary').focus();}
-  });
-  let scheduled=false;
-  function updateOnScroll() {
-    if (route.view!=='patterns' || scheduled) return;
-    scheduled=true;
-    requestAnimationFrame(()=>{
-      scheduled=false;
-      if (route.view!=='patterns') return;
-      const offset=window.matchMedia('(max-width:880px)').matches?85:45;
-      let key=defaultPattern;
-      for (const section of $('patterns').querySelectorAll('[data-reading]')) {
-        if (section.getBoundingClientRect().top>offset) break;
-        key=section.dataset.reading;
-      }
-      markReading(key);
-    });
-  }
-  window.addEventListener('scroll',updateOnScroll,{passive:true});
-  markReading(defaultPattern);
-}
-
-function markReading(key) {
-  if ($('patterns').dataset.active===key) return;
-  $('patterns').dataset.active=key;
-  for (const link of $('patterns').querySelectorAll('[data-jump]')) {
-    if (link.dataset.jump===key) link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
-  }
-}
-function jumpToReading(key) {
-  if (!Object.hasOwn(readingTopics,key)) return;
-  $('mobile-topics').open=false;
-  change({view:'patterns',pattern:key,screen:'',compare:''},{method:'push'});
-  scrollReading(key,true);
-}
-function scrollReading(key,focus=false) {
-  const section=$('topic-'+key);
-  if (!section) return;
-  section.scrollIntoView({block:'start',behavior:'instant'});
-  if (focus) $('title-'+key).focus({preventScroll:true});
-  markReading(key);
-}
-function toggleStudies(button,forceOpen) {
-  const key=button.dataset.moreStudies;
-  const topic=readingTopics[key], extras=readingCases[key].slice(topic.first.length);
-  const grid=button.closest('[data-reading]').querySelector('[data-study-grid]');
-  const open=forceOpen ?? button.getAttribute('aria-expanded')!=='true';
-  if (open && !grid.querySelector('[data-extra]')) {
-    extras.forEach(ref=>{
-      grid.insertAdjacentHTML('beforeend',studyCard(ref,key));
-      grid.lastElementChild.dataset.extra='';
-    });
-  }
-  if (!open && grid.querySelector('[data-extra] [aria-expanded="true"]')) closeInspection();
-  for (const card of grid.querySelectorAll('[data-extra]')) card.hidden=!open;
-  if (inspection?.grid===grid) placeAfterRow(grid,inspection.cell,inspection.panel,'[data-inspect-card]');
-  button.setAttribute('aria-expanded',String(open));
-  button.textContent='다른 사례 '+extras.length+'개 '+(open?'접기':'펼치기');
-}
-
-let activePractice=null;
-function togglePractice(button) {
-  const key=button.dataset.demo, slot=$('practice-'+key);
-  const open=slot.hidden;
-  if (activePractice) {
-    const previous=$('practice-'+activePractice);
-    previous.replaceChildren();previous.hidden=true;
-    $('patterns').querySelector('[data-demo="'+activePractice+'"]').setAttribute('aria-expanded','false');
-    activePractice=null;
-  }
-  if (!open) return;
-  const demo=patternTopics[key];
-  slot.innerHTML=`<div class="practice-copy"><h3>${escapeHTML(demo.title)}</h3><p>${escapeHTML(demo.tip)}</p><button type="button" class="small-action" data-reset-practice>다시 해보기</button></div>
-    <div class="demo-device"><div class="device-bar"><span class="rings" aria-hidden="true"></span><strong>${escapeHTML(demo.context)}</strong></div><div class="demo-stage" id="demo-stage"></div></div>`;
-  activePractice=key;slot.hidden=false;button.setAttribute('aria-expanded','true');
-  const mount=()=>demo.mount($('demo-stage'));
-  slot.querySelector('[data-reset-practice]').onclick=()=>{mount();toast('예시를 초기 상태로 돌렸어요.');};
-  mount();
-  slot.scrollIntoView({block:'nearest',behavior:'instant'});
-}
-
 let inspection=null;
 function placeAfterRow(grid, cell, panel, selector) {
   const cards=[...grid.children].filter(node=>node.matches(selector) && !node.hidden);
-  const index=cards.indexOf(cell);
-  if (index<0) return;
   const columns=Math.max(1,getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length);
-  const rowEnd=Math.min(cards.length, (Math.floor(index/columns)+1)*columns)-1;
-  if (cards[rowEnd].nextElementSibling!==panel) cards[rowEnd].after(panel);
+  let used=0, end=null;
+  for (const card of cards) {
+    const span=parseInt(getComputedStyle(card).getPropertyValue('--card-span'),10) || 1;
+    if (used+span>columns) {
+      if (end) break;
+      used=0;
+    }
+    used+=span;
+    if (card===cell || end) end=card;
+  }
+  if (end && end.nextElementSibling!==panel) end.after(panel);
 }
 function moveToPanel(panel) {
   const rect=panel.getBoundingClientRect();
@@ -275,10 +149,12 @@ function inspectScreen(button) {
   if (!cell) return;
   if (inspection?.cell===cell) {closeInspection(true);return;}
   closeInspection();
-  const shot=shotById.get(button.dataset.id),key=cell.dataset.topic;
-  const ref=readingCases[key]?.find(item=>item.screen===shot.id) || evidenceByScreen.get(shot.id);
+  const shot=shotById.get(button.dataset.id);
+  const inGallery=cell.parentElement===$('browse-grid');
+  const style=inGallery && route.view==='styles' ? stylesById.get($('browse').dataset.selection) : null;
+  const ref=inGallery ? style?.references.get(shot.id) : evidenceByScreen.get(shot.id);
   const caption=ref?.title || shot.title;
-  const box=layoutStudies[shot.id]?.box;
+  const box=(!inGallery || ref) && layoutStudies[shot.id]?.box;
   let mark='';
   if (box) {
     const [left,top,right,bottom]=box;
@@ -290,7 +166,7 @@ function inspectScreen(button) {
   panel.className='inline-inspector';panel.id='inline-inspector';
   panel.setAttribute('aria-labelledby','inspector-heading');
   panel.innerHTML=`<div class="inspector-bar"><strong>${escapeHTML(shot.app.name)} 전체 화면</strong><button type="button" class="small-action" data-fold>접기 <span aria-hidden="true">×</span></button></div>
-    <div class="inspector-body"><div class="inspector-art" style="--mat:${shot.mat};--source-width:${shot.width}px;--original-ratio:${shot.width/shot.height}"><div class="image-scroll" role="region" aria-label="원본 이미지"><div class="original-plane">${imageTag(shot,true)}${mark}</div></div>
+    <div class="inspector-body"><div class="inspector-art" style="--mat:${shot.mat};--source-width:${shot.width}px;--original-ratio:${shot.width/shot.height}"><div class="image-scroll" role="region" aria-label="원본 이미지"><div class="original-plane">${imageTag(shot,{viewer:true})}${mark}</div></div>
       <div class="inspector-image-tools"><button type="button" class="zoom-original" aria-pressed="false">이미지 더 크게</button>
       ${mark?'<label><input type="checkbox" data-mark checked>비교 위치 표시</label>':''}</div></div>
     <div class="inspector-note"><div class="meta">${escapeHTML(shot.kind)}</div><h3 id="inspector-heading">${escapeHTML(caption)}</h3>
@@ -317,54 +193,14 @@ function inspectScreen(button) {
     viewport.scrollTo(0,0);
   };
   panel.querySelector('[data-copy-case]').onclick=()=>{
-    const board=route.view==='patterns' && key;
-    const state=board ? {...initial,view:'patterns',pattern:key} : {...route,screen:shot.id,compare:''};
-    copyLink(state,board?'case-'+shot.id:'');
+    if (inGallery) copyLink(galleryState(route.view,$('browse').dataset.selection),'case-'+shot.id);
+    else copyLink({...route,screen:shot.id,compare:''});
   };
   panel.onkeydown=event=>{if(event.key==='Escape'){event.preventDefault();closeInspection(true);}};
   syncActions();moveToPanel(panel);panel.querySelector('[data-fold]').focus({preventScroll:true});
 }
 
-function followReadingAddress() {
-  const key=route.pattern || defaultPattern;
-  scrollReading(key);
-  const id=location.hash.slice(1).replace(/^case-/,'');
-  if (!location.hash.startsWith('#case-') || !readingCases[key].some(ref=>ref.screen===id)) return;
-  const section=$('topic-'+key);
-  if (!readingTopics[key].first.includes(id)) toggleStudies(section.querySelector('[data-more-studies]'),true);
-  const opener=section.querySelector('[data-inspect-card="'+id+'"] .study-trigger');
-  if (opener && inspection?.button!==opener) inspectScreen(opener);
-}
-
-let directoryExpansion=null;
-function closeDirectoryExpansion(restoreFocus=false) {
-  if (!directoryExpansion) return;
-  const {cell,panel,button}=directoryExpansion;
-  if (inspection && panel.contains(inspection.cell)) closeInspection();
-  panel.remove();directoryExpansion=null;
-  for (const trigger of cell.querySelectorAll('[data-action="browse-app"]')) trigger.setAttribute('aria-expanded','false');
-  if (restoreFocus && button.isConnected) button.focus();
-}
-function browseDirectory(button) {
-  const cell=button.closest('.app-item');
-  if (cell===directoryExpansion?.cell) {closeDirectoryExpansion(true);return;}
-  closeDirectoryExpansion();
-  const app=appById.get(button.dataset.id);
-  const panel=document.createElement('section');
-  panel.className='app-screens-panel';panel.setAttribute('aria-labelledby','app-panel-title');
-  panel.innerHTML=`<div class="inspector-bar"><h3 id="app-panel-title">${escapeHTML(app.name)} 화면 ${app.screens.length}장</h3><button class="small-action" type="button" data-fold>접기 ×</button></div>
-    <p class="app-panel-flow">${escapeHTML(app.flow)}</p><div class="study-grid">${app.screens.map(s=>studyCard({screen:s.id})).join('')}</div>`;
-  directoryExpansion={panel,cell,button};
-  for (const trigger of cell.querySelectorAll('[data-action="browse-app"]')) trigger.setAttribute('aria-expanded','true');
-  placeAfterRow($('app-grid'),cell,panel,'.app-item');
-  panel.querySelector('[data-fold]').onclick=()=>closeDirectoryExpansion(true);
-  moveToPanel(panel);panel.querySelector('[data-fold]').focus({preventScroll:true});
-}
 window.addEventListener('resize',()=>{
-  if (directoryExpansion) {
-    const {cell,panel}=directoryExpansion;
-    placeAfterRow($('app-grid'),cell,panel,'.app-item');
-  }
   if (inspection) {
     const {cell,grid,panel}=inspection;
     placeAfterRow(grid,cell,panel,'[data-inspect-card]');

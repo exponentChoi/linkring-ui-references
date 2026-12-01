@@ -1,23 +1,4 @@
-/* A reading surface for comparing sources without leaving their topic. */
-body[data-view=patterns] .intro {padding:clamp(22px,2.5vw,38px) 0 clamp(18px,2vw,30px)}
-body[data-view=patterns] h1 {font-size:clamp(1.85rem,3.5vw,3.1rem)}
-body[data-view=patterns] .intro p {margin-top:7px}
-.reading-layout {display:grid;grid-template-columns:clamp(155px,14vw,207px) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
-.reading-index {position:sticky;top:0;padding:23px 8px 20px 0;max-height:100dvh;overflow:auto;scrollbar-width:thin}
-.reading-group+.reading-group {margin-top:19px}
-.reading-group h3 {margin:0 0 5px 8px;font-size:.8rem;color:var(--muted);font-weight:690}
-.reading-desktop a {display:block;width:100%;padding:5px 9px;color:var(--ink);font-size:.92rem;font-weight:540;line-height:1.45;text-decoration:none;border-radius:6px}
-.reading-desktop a:hover {background:#f4f0f7}
-.reading-desktop a[aria-current] {background:var(--pale);color:var(--purple);font-weight:740}
-.reading-top {font-size:.84rem;margin:12px 0 0 8px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;min-height:32px;padding:0}
-.reading-mobile {display:none}
-.reading-list {min-width:0}
-.reading-section {padding:clamp(24px,2.2vw,35px) 0 clamp(24px,2.4vw,38px);scroll-margin-top:0}
-.reading-section+.reading-section {border-top:1px solid #ded8e5}
-.reading-head {margin-bottom:16px}
-.reading-head h2 {font-size:clamp(1.42rem,2.4vw,2rem);font-weight:730;letter-spacing:-.055em;line-height:1.28}
-.reading-head h2:focus:not(:focus-visible) {outline:0}
-.reading-head p {max-width:89ch;color:#62576c;margin-top:6px;line-height:1.63;font-size:1rem}
+/* Source close-ups, guides and in-place inspection. */
 .study-grid {display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 .study-card {display:flex;flex-direction:column;min-width:0;border:1px solid #ded9e4;border-radius:13px;background:#fff;padding:12px;box-shadow:0 2px 6px #30223b06}
 .study-card:has([aria-expanded=true]) {border-color:#9777cb;box-shadow:0 0 0 1px #bba3db55}
@@ -32,16 +13,9 @@ body[data-view=patterns] .intro p {margin-top:7px}
 .study-expand {position:absolute;bottom:5px;right:5px;display:grid;place-items:center;width:23px;height:23px;background:#fffffff0;color:#44354e;border:1px solid #d9d3de;border-radius:5px;font-size:1.05rem;line-height:1}
 .study-label {display:block;padding:11px 2px 0;color:var(--ink);font-size:clamp(1.03rem,1.2vw,1.19rem);line-height:1.35;letter-spacing:-.04em;font-weight:710}
 .study-caption {color:#605665;font-size:.92rem;line-height:1.55;padding:0 2px;margin-top:5px}
-.reading-tools {display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:12px}
-.reading-tools button {font-size:.86rem;font-weight:630;min-height:34px;border-radius:7px}
-.other-studies {border:1px solid var(--line);padding:5px 11px;background:#fff;color:var(--ink)}
-.other-studies[aria-expanded=true] {border-color:#ab93c6}
-.try-demo {padding:5px 11px;background:var(--pale);color:var(--purple)}
-.try-demo[aria-expanded=true] {box-shadow:inset 0 0 0 1px #aa91cb}
-.reading-tools .topic-copy {margin:0 0 0 auto;padding:4px 0;font-weight:545;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .practice {display:grid;grid-template-columns:minmax(170px,1fr) minmax(235px,380px);align-items:start;gap:clamp(18px,3vw,40px);margin-top:14px;background:#f7f4fa;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,24px);scroll-margin-top:12px}
 .practice-copy h3 {font-size:1.13rem;line-height:1.4}.practice-copy p {font-size:.94rem;color:var(--muted);margin:8px 0 12px}
-.inline-inspector,.app-screens-panel {min-width:0;grid-column:1/-1;background:#f8f5fb;border:1px solid #cdbddf;border-radius:12px;overflow:hidden;scroll-margin-top:10px}
+.inline-inspector {min-width:0;grid-column:1/-1;background:#f8f5fb;border:1px solid #cdbddf;border-radius:12px;overflow:hidden;scroll-margin-top:10px}
 .inspector-bar {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 15px;border-bottom:1px solid #ded5e7}
 .inspector-bar strong,.inspector-bar h3 {font-size:1.03rem;font-weight:700}
 .inspector-body {display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);padding:13px;align-items:start}
@@ -63,9 +37,6 @@ body[data-view=patterns] .intro p {margin-top:7px}
 .inspector-note .source-observation {color:var(--muted);font-size:.9rem}
 .inspector-note .sources {margin:12px 0}
 .archive-note {margin:6px 0 4px;font-size:.91rem;line-height:1.52;color:var(--muted)}
-.app-screens-panel .study-grid {padding:0 13px 13px}
-.app-panel-flow {margin:10px 14px 14px;color:var(--muted)}
-.app-item:has([aria-expanded=true]) h3 {color:var(--purple)}
 #guide .guide-grid {display:block;margin-top:23px}
 #guide .guide-case {border:0;border-radius:0;background:transparent}
 #guide .guide-case+.guide-case {border-top:1px solid var(--line);margin-top:25px;padding-top:24px}
@@ -73,53 +44,26 @@ body[data-view=patterns] .intro p {margin-top:7px}
 #guide .guide-body {display:block;padding:5px 0}
 #guide .guide-body>h3 {font-size:clamp(1.35rem,2vw,1.75rem)}
 #guide .guide-case dl {max-width:93ch;margin:9px 0 15px}
-#guide .study-frame,.app-screens-panel .study-frame {--art-h:clamp(160px,17vw,225px)}
-@media(min-width:881px) {
-  html:has(body[data-view=patterns]) {scroll-padding-top:10px}
-}
+#guide .study-frame {--art-h:clamp(160px,17vw,225px)}
 @media(max-width:1000px) {
   .study-card {padding:9px}.study-grid {gap:10px}
   .study-frame {--art-h:clamp(142px,18vw,185px)}
 }
-@media(max-width:880px) {
-  .reading-layout {display:block}
-  .reading-index {z-index:2;top:0;max-height:none;overflow:visible;padding:7px 0;background:var(--paper);border-bottom:1px solid var(--line)}
-  .reading-desktop {display:none}
-  .reading-mobile {display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:.86rem;font-weight:630}
-  .reading-mobile>nav {display:flex;align-items:center;gap:3px}
-  .reading-mobile a {text-decoration:none;color:var(--muted);display:inline-flex;align-items:center;min-height:36px;border-radius:6px;padding:4px 8px}
-  .reading-mobile a[aria-current] {background:var(--pale);color:var(--purple)}
-  #mobile-topics summary {cursor:pointer;padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;min-height:36px;line-height:25px}
-  #mobile-topics nav {position:absolute;top:100%;left:0;right:0;padding:11px 12px;background:white;border:1px solid var(--line);border-radius:0 0 10px 10px;box-shadow:0 5px 15px #241b351c;max-height:62dvh;overflow:auto}
-  #mobile-topics .reading-group+.reading-group {margin-top:8px}
-  #mobile-topics .reading-group h3 {margin-left:7px}
-  html:has(body[data-view=patterns]) {scroll-padding-top:54px}
-}
 @media(max-width:620px) {
   .study-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}
-  .reading-section {padding:20px 0 23px}
-  .reading-head {margin-bottom:11px}
-  .reading-head h2 {font-size:1.43rem}
-  .reading-head p {font-size:.93rem;line-height:1.5}
   .study-card {padding:7px;border-radius:9px}
   .study-byline {margin:1px 1px 5px;gap:1px 4px}
   .study-byline strong {font-size:.92rem}.study-byline>span {font-size:.7rem}
-  .study-frame,#guide .study-frame,.app-screens-panel .study-frame {--art-h:clamp(106px,33vw,162px);padding:3px}
+  .study-frame,#guide .study-frame {--art-h:clamp(106px,33vw,162px);padding:3px}
   .study-window {width:min(100%,calc((var(--art-h) - 6px)*var(--ratio)))}
   .study-expand {width:19px;height:19px;font-size:.87rem;right:2px;bottom:2px}
   .study-label {padding:7px 1px 0;font-size:.98rem}
   .study-caption {font-size:.86rem;line-height:1.48;padding:0 1px}
-  .reading-tools {gap:4px 9px}
-  .reading-tools button {min-height:38px;font-size:.82rem}
-  .reading-tools .topic-copy {margin-left:0}
   .practice,.inspector-body {grid-template-columns:minmax(0,1fr);gap:12px}
   .inspector-body {padding:8px}.inspector-bar {padding:8px 10px}
   .inline-inspector,.practice {scroll-margin-top:8px}
   .archive-note {font-size:.86rem}
-  body[data-view=patterns] .intro {padding:17px 0 14px}
-  body[data-view=patterns] .intro p {font-size:.91rem;margin-top:5px}
 }
 @media(max-width:355px) {
   .study-byline>span {font-size:.67rem}
-  .reading-tools .topic-copy {font-size:.77rem}
 }

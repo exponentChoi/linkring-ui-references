@@ -18,7 +18,7 @@ function evidencePicture(media,title) {
     ${Number.isFinite(media.x) ? `<span class="touch-point" aria-hidden="true" style="left:${media.x}%;top:${media.y}%"></span>` : ''}</span>`;
 }
 function patternViewerNote(key,id) {
-  const ref=readingCases[key].find(item=>item.screen===id);
+  const ref=readingCases[key]?.find(item=>item.screen===id);
   if (!ref?.evidence && !ref?.note) return '';
   return `<div class="detail-block"><h4>${escapeHTML(readingTopics[key].name)} 관찰</h4><p>${escapeHTML(ref.evidence || ref.note)}</p>${ref.behaviorPage ? safeLink(ref.behaviorPage,'공식 이용 안내') : ''}</div>`;
 }
