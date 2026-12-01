@@ -794,6 +794,24 @@ window.LINKRING_CATALOG = {
           "width": 650,
           "height": 1407,
           "mat": "#e9e8e8"
+        },
+        {
+          "title": "주제와 지역별 글을 훑어보는 라운지 피드",
+          "stage": "열람",
+          "parts": [
+            "메인 화면",
+            "탐색"
+          ],
+          "note": "라운지를 열면 상단에는 주제와 지역 필터, 본문에는 익명 글, 그 아래에는 사진 스토리가 이어집니다. 하단 두 번째 라운지 탭이 진하게 표시됩니다.",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/80/4e/20/804e20ea-3dcf-28b5-25d3-cd4afbc71705/App-Store-5-_U0028iPhone-6.5_U0029.png/650x1407bb.jpg",
+          "source": "https://apps.apple.com/kr/app/%EB%B8%94%EB%A6%BF-%EC%86%8C%EA%B0%9C%ED%8C%85-%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0/id1522829756",
+          "kind": "스토어 소개 이미지",
+          "id": "bleet-ux-home",
+          "full": "images/bleet-ux-home.webp",
+          "thumb": "images/bleet-ux-home-sm.webp",
+          "width": 650,
+          "height": 1407,
+          "mat": "#edeeee"
         }
       ]
     },
@@ -1437,6 +1455,97 @@ window.LINKRING_CATALOG = {
           "width": 1450,
           "height": 816,
           "mat": "#f1f1f1"
+        },
+        {
+          "title": "나이 행을 눌러 생년월일 수정",
+          "stage": "설정",
+          "parts": [
+            "생년월일",
+            "나이",
+            "프로필 입력"
+          ],
+          "note": "프로필 사진에서 연필을 누르고 My Vitals의 Age를 엽니다. 오른쪽 화면에는 나이와 생일이 함께 나오고, 하단에는 한 번만 변경할 수 있다는 확인란이 있습니다.",
+          "image": "https://help.hinge.co/hc/article_attachments/40228680119955",
+          "source": "https://help.hinge.co/hc/en-us/articles/360011053094-How-do-I-edit-my-profile",
+          "kind": "공식 도움말",
+          "id": "hinge-ux-birthday",
+          "full": "images/hinge-ux-birthday.webp",
+          "thumb": "images/hinge-ux-birthday-sm.webp",
+          "width": 1600,
+          "height": 900,
+          "mat": "#f0f0ef"
+        },
+        {
+          "title": "원형 단일 선택과 공개 체크박스가 함께 있는 화면",
+          "stage": "설정",
+          "parts": [
+            "단일 선택",
+            "라디오 버튼"
+          ],
+          "note": "세 가지 항목 중 하나를 고르면 해당 행의 원 안에 점이 생깁니다. 아래 ‘Visible on profile’ 체크박스에서 공개 여부를 따로 정하고 뒤로 가서 저장합니다.",
+          "image": "https://help.hinge.co/hc/article_attachments/45869356341907",
+          "source": "https://help.hinge.co/hc/en-us/articles/36311196515731-Gender-and-Sexuality-on-Profiles",
+          "kind": "공식 도움말",
+          "id": "hinge-ux-single",
+          "full": "images/hinge-ux-single.webp",
+          "thumb": "images/hinge-ux-single-sm.webp",
+          "width": 750,
+          "height": 1624,
+          "mat": "#f2f2f1"
+        },
+        {
+          "title": "여러 선호 조건을 사각 체크박스로 고르기",
+          "stage": "설정",
+          "parts": [
+            "복수 선택",
+            "체크박스"
+          ],
+          "note": "관계 유형 행마다 사각 체크박스가 있어 여러 항목을 함께 고를 수 있습니다. 아래의 별도 체크박스로 조건 밖 프로필도 볼지 정한 뒤 ‘Save’를 누릅니다.",
+          "image": "https://help.hinge.co/hc/article_attachments/53848773772179",
+          "source": "https://help.hinge.co/hc/en-us/articles/360011063294-How-do-I-change-my-Preferences",
+          "kind": "공식 도움말",
+          "id": "hinge-ux-multi",
+          "full": "images/hinge-ux-multi.webp",
+          "thumb": "images/hinge-ux-multi-sm.webp",
+          "width": 1900,
+          "height": 1069,
+          "mat": "#efefef"
+        },
+        {
+          "title": "받은 좋아요를 정렬하는 선택 시트",
+          "stage": "열람",
+          "parts": [
+            "선택 목록",
+            "선택 상자"
+          ],
+          "note": "받은 좋아요 목록 왼쪽 위 정렬기를 누르면 아래 시트가 열립니다. 취향순 또는 최근순의 원을 고르고 시트 맨 아래에서 적용합니다.",
+          "image": "https://help.hinge.co/hc/article_attachments/45675165750419",
+          "source": "https://help.hinge.co/hc/en-us/articles/36311632894995-Likes",
+          "kind": "공식 도움말",
+          "id": "hinge-ux-picker",
+          "full": "images/hinge-ux-picker.webp",
+          "thumb": "images/hinge-ux-picker-sm.webp",
+          "width": 1760,
+          "height": 990,
+          "mat": "#ecebeb"
+        },
+        {
+          "title": "받은 관심 탭에 숫자 배지 달기",
+          "stage": "열람",
+          "parts": [
+            "하단 탭바",
+            "탭 전환"
+          ],
+          "note": "하단 하트 탭을 누르면 나에게 관심을 보낸 상대가 열립니다. 새로 받은 관심 수는 탭 옆의 숫자 배지로 표시됩니다.",
+          "image": "https://help.hinge.co/hc/article_attachments/40228681413139",
+          "source": "https://help.hinge.co/hc/en-us/articles/36311632894995-Likes",
+          "kind": "공식 도움말",
+          "id": "hinge-ux-tabs",
+          "full": "images/hinge-ux-tabs.webp",
+          "thumb": "images/hinge-ux-tabs-sm.webp",
+          "width": 1600,
+          "height": 900,
+          "mat": "#e9e8e8"
         }
       ]
     },
@@ -1643,6 +1752,24 @@ window.LINKRING_CATALOG = {
           "width": 460,
           "height": 996,
           "mat": "#eee9eb"
+        },
+        {
+          "title": "탐색 타일에서 해당 주제의 프로필로",
+          "stage": "열람",
+          "parts": [
+            "메인 화면",
+            "탐색"
+          ],
+          "note": "Explore에는 관계 목적과 관심사를 고르는 타일이 있습니다. 예시에서는 Serious Daters 타일을 열고 안내를 확인한 뒤 참여하면 해당 주제의 프로필이 보입니다.",
+          "image": "https://uk.tinderpressroom.com/image/Explore+Tile+-+Gradient+2.png",
+          "source": "https://uk.tinderpressroom.com/Tinder-Takes-Loud-Looking-to-the-Next-Level-with-All-New-Explore-Features",
+          "kind": "공식 제품 이미지",
+          "id": "tinder-ux-home",
+          "full": "images/tinder-ux-home.webp",
+          "thumb": "images/tinder-ux-home-sm.webp",
+          "width": 1478,
+          "height": 956,
+          "mat": "#e8d9dd"
         }
       ]
     },
@@ -2658,6 +2785,43 @@ window.LINKRING_CATALOG = {
           "width": 600,
           "height": 1299,
           "mat": "#dceaea"
+        },
+        {
+          "title": "프로필 편집에서 16가지 성격 유형 고르기",
+          "stage": "설정",
+          "parts": [
+            "MBTI",
+            "성격 유형",
+            "프로필 입력"
+          ],
+          "note": "마이페이지에서 프로필 편집을 열고 ‘16타입 진단’을 누릅니다. 휠을 위아래로 돌려 내 유형을 회색 띠에 맞춥니다. 예시에서 선택된 값은 ENFJ입니다.",
+          "image": "https://support.pairs.lv/hc/article_attachments/27615836117401",
+          "source": "https://support.pairs.lv/hc/ja/articles/27615836122009",
+          "kind": "공식 도움말",
+          "id": "pairs-ux-mbti",
+          "full": "images/pairs-ux-mbti.webp",
+          "thumb": "images/pairs-ux-mbti-sm.webp",
+          "width": 1125,
+          "height": 887,
+          "mat": "#f1f1f1"
+        },
+        {
+          "title": "하단 홈과 그 안의 검색 탭 구분",
+          "stage": "열람",
+          "parts": [
+            "하단 탭바",
+            "탭 전환"
+          ],
+          "note": "왼쪽 아래 홈을 누른 뒤 상단의 검색을 고릅니다. 하단 홈 아이콘은 진한 색으로, 상단 검색은 초록색 글자와 밑줄로 각각의 선택 상태를 표시합니다.",
+          "image": "https://support.pairs.lv/hc/article_attachments/38589463081753",
+          "source": "https://support.pairs.lv/hc/ja/articles/18381217602969",
+          "kind": "공식 도움말",
+          "id": "pairs-ux-tabs",
+          "full": "images/pairs-ux-tabs.webp",
+          "thumb": "images/pairs-ux-tabs-sm.webp",
+          "width": 375,
+          "height": 812,
+          "mat": "#eae9e9"
         }
       ]
     },
@@ -2957,6 +3121,25 @@ window.LINKRING_CATALOG = {
           "width": 440,
           "height": 700,
           "mat": "#eeeae9"
+        },
+        {
+          "title": "두 번째 관심 표현 뒤 회색으로 바뀌는 버튼",
+          "stage": "반응",
+          "parts": [
+            "관심 버튼",
+            "전송 완료",
+            "비활성 상태"
+          ],
+          "note": "첫 관심 전송 후에는 노란 ‘みてね!’로 한 번 더 알릴 수 있습니다. 두 번째 전송까지 마치면 같은 버튼이 회색이 되고 상대의 답을 기다립니다.",
+          "image": "https://support.omiai-jp.com/hc/article_attachments/52337221552921",
+          "source": "https://support.omiai-jp.com/hc/ja/articles/52337273144345",
+          "kind": "공식 도움말",
+          "id": "omiai-ux-button",
+          "full": "images/omiai-ux-button.webp",
+          "thumb": "images/omiai-ux-button-sm.webp",
+          "width": 939,
+          "height": 268,
+          "mat": "#f0efef"
         }
       ]
     },
@@ -4855,6 +5038,42 @@ window.LINKRING_CATALOG = {
           "width": 800,
           "height": 777,
           "mat": "#f1f0f0"
+        },
+        {
+          "title": "카드 종류를 한 줄씩 읽고 고르기",
+          "stage": "열람",
+          "parts": [
+            "선택 목록",
+            "선택 상자"
+          ],
+          "note": "‘카드 더 받기’에서 이상형·종교 등 조건별 설명을 읽고 원하는 행의 ‘선택’을 누릅니다. 소개받은 카드는 라운지에서 확인합니다.",
+          "image": "https://www.eundabang.com/images/cs/guide/find-more.webp",
+          "source": "https://www.eundabang.com/cs/guide",
+          "kind": "공식 도움말",
+          "id": "eundabang-ux-picker",
+          "full": "images/eundabang-ux-picker.webp",
+          "thumb": "images/eundabang-ux-picker-sm.webp",
+          "width": 800,
+          "height": 1210,
+          "mat": "#f0eff0"
+        },
+        {
+          "title": "두 열의 인연 카드를 눌러 여는 라운지",
+          "stage": "열람",
+          "parts": [
+            "메인 화면",
+            "탐색"
+          ],
+          "note": "라운지의 홈에는 오늘 온 카드 수와 카드 뒷면이 보입니다. 카드를 한 장 누르면 상대의 상세 프로필을 확인할 수 있습니다.",
+          "image": "https://www.eundabang.com/images/cs/guide/make-lounge.webp",
+          "source": "https://www.eundabang.com/cs/guide",
+          "kind": "공식 도움말",
+          "id": "eundabang-ux-home",
+          "full": "images/eundabang-ux-home.webp",
+          "thumb": "images/eundabang-ux-home-sm.webp",
+          "width": 800,
+          "height": 730,
+          "mat": "#eaeaec"
         }
       ]
     },
@@ -5988,6 +6207,375 @@ window.LINKRING_CATALOG = {
           "width": 598,
           "height": 1300,
           "mat": "#eee7f0"
+        }
+      ]
+    },
+    {
+      "id": "afting",
+      "name": "애프팅",
+      "latin": "Afting",
+      "market": "국내",
+      "type": "소개팅 신청",
+      "why": "프로필 등록 양식 한 장에서 MBTI와 생년월일의 입력 예시를 비교할 수 있습니다.",
+      "flow": "무료 프로필 등록을 열면 별명, 생년월일, MBTI와 키를 입력하는 양식이 나옵니다.",
+      "sources": [
+        {
+          "label": "공식 사이트",
+          "url": "https://theafting.com/"
+        }
+      ],
+      "screens": [
+        {
+          "title": "자기 MBTI 네 글자를 직접 적기",
+          "stage": "설정",
+          "parts": [
+            "MBTI",
+            "성격 유형",
+            "프로필 입력"
+          ],
+          "note": "첫 화면에서 ‘무료로 프로필 등록하기’를 누르면 별명과 키 사이에 MBTI 입력칸이 나옵니다. 선택 항목이며, ENFP처럼 네 글자를 직접 씁니다.",
+          "image": "",
+          "source": "https://theafting.com/",
+          "kind": "공개 양식 캡처",
+          "id": "afting-ux-mbti",
+          "full": "images/afting-ux-mbti.webp",
+          "thumb": "images/afting-ux-mbti-sm.webp",
+          "width": 780,
+          "height": 800,
+          "mat": "#eeeded"
+        },
+        {
+          "title": "생년월일 여섯 자리를 한 칸에 입력",
+          "stage": "설정",
+          "parts": [
+            "생년월일",
+            "나이",
+            "프로필 입력"
+          ],
+          "note": "프로필 등록 창에서 생년월일 여섯 자리를 한 칸에 씁니다. 바로 아래에는 950315가 1995년 3월 15일을 뜻한다는 예시와 뒷자리 입력을 피하라는 안내가 있습니다.",
+          "image": "",
+          "source": "https://theafting.com/",
+          "kind": "공개 양식 캡처",
+          "id": "afting-ux-birthday",
+          "full": "images/afting-ux-birthday.webp",
+          "thumb": "images/afting-ux-birthday-sm.webp",
+          "width": 780,
+          "height": 710,
+          "mat": "#ededec"
+        }
+      ]
+    },
+    {
+      "id": "rutmbti",
+      "name": "너 T야?ㅋㅋ",
+      "latin": "RUT MBTI",
+      "market": "국내",
+      "type": "성격 기록 · 인접 사례",
+      "why": "네 글자 유형을 외우지 않아도 각 열에서 한 글자씩 조합하는 방식을 살펴볼 수 있습니다.",
+      "flow": "내 유형을 설정하고 주변 사람의 성격 유형을 기록하는 앱입니다.",
+      "sources": [
+        {
+          "label": "스토어 소개 이미지 출처",
+          "url": "https://apps.apple.com/kr/app/%EB%84%88-t%EC%95%BC-%E3%85%8B%E3%85%8B-rut-mbti-%EC%84%B1%EA%B2%A9-%EC%9C%A0%ED%98%95-%EC%86%8C%EA%B0%9C/id6550894925"
+        }
+      ],
+      "screens": [
+        {
+          "title": "두 줄의 글자 버튼으로 내 유형 조합하기",
+          "stage": "설정",
+          "parts": [
+            "MBTI",
+            "성격 유형",
+            "프로필 입력"
+          ],
+          "note": "E와 I, S와 N, T와 F, J와 P가 각각 한 열을 이룹니다. 열마다 버튼 하나씩 눌러 네 글자를 조합합니다. 아래에는 ‘내 MBTI를 모르겠어요’도 있습니다.",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/86/9d/0f/869d0fc1-5bb2-e2be-1ffc-eeb840251f6e/85af065c-1133-4c5c-ba60-eaa4068def7b_5.5_2.png/650x1410bb.jpg",
+          "source": "https://apps.apple.com/kr/app/%EB%84%88-t%EC%95%BC-%E3%85%8B%E3%85%8B-rut-mbti-%EC%84%B1%EA%B2%A9-%EC%9C%A0%ED%98%95-%EC%86%8C%EA%B0%9C/id6550894925",
+          "kind": "스토어 소개 이미지",
+          "id": "rutmbti-ux-mbti",
+          "full": "images/rutmbti-ux-mbti.webp",
+          "thumb": "images/rutmbti-ux-mbti-sm.webp",
+          "width": 650,
+          "height": 1156,
+          "mat": "#e8eaed"
+        }
+      ]
+    },
+    {
+      "id": "emti",
+      "name": "엠티",
+      "latin": "EMT",
+      "market": "국내",
+      "type": "유형별 커뮤니티 · 인접 사례",
+      "why": "내 유형을 기록하는 항목과 연결할 상대의 유형을 거르는 필터를 비교할 수 있습니다.",
+      "flow": "연결 탭에서 조건으로 이용자를 좁히고 목록에서 연결을 선택합니다.",
+      "sources": [
+        {
+          "label": "공식 사이트",
+          "url": "https://heremt.com/"
+        },
+        {
+          "label": "스토어 소개 이미지 출처",
+          "url": "https://apps.apple.com/kr/app/%EC%97%A0%ED%8B%B0-mbti-%EC%84%B1%EA%B2%A9%EC%9C%A0%ED%98%95-%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0/id6810621955"
+        }
+      ],
+      "screens": [
+        {
+          "title": "연결할 상대의 MBTI 필터 열기",
+          "stage": "열람",
+          "parts": [
+            "MBTI",
+            "연결 상대",
+            "필터"
+          ],
+          "note": "연결 탭에서 MBTI 필터를 눌러 상대의 성격 유형을 고릅니다. 아래 회원 목록에서는 각 사람의 유형과 연결 버튼을 함께 볼 수 있습니다.",
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/78/b7/7f/78b77f7e-5891-6ae0-f502-9ec04eb8c6c7/05.png/650x1410bb.jpg",
+          "source": "https://apps.apple.com/kr/app/%EC%97%A0%ED%8B%B0-mbti-%EC%84%B1%EA%B2%A9%EC%9C%A0%ED%98%95-%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0/id6810621955",
+          "kind": "스토어 소개 이미지",
+          "id": "emti-ux-mbti",
+          "full": "images/emti-ux-mbti.webp",
+          "thumb": "images/emti-ux-mbti-sm.webp",
+          "width": 649,
+          "height": 1410,
+          "mat": "#eae9ef"
+        }
+      ]
+    },
+    {
+      "id": "chapter2",
+      "name": "챕터 2",
+      "latin": "Chapter 2",
+      "market": "글로벌",
+      "type": "사별 경험자 만남",
+      "why": "생일을 세 칸에 나눠 고르는 방식과 키를 구간으로 고르는 방식을 같은 가입 양식에서 비교할 수 있습니다.",
+      "flow": "가입 시 기본 정보에서 일, 월, 연도를 고르고 키는 단위가 함께 적힌 목록에서 선택합니다.",
+      "sources": [
+        {
+          "label": "공식 사이트",
+          "url": "https://chapter2dating.app/"
+        },
+        {
+          "label": "공개 신청 양식",
+          "url": "https://app.chapter2dating.app/signup"
+        }
+      ],
+      "screens": [
+        {
+          "title": "일·월·연도를 각각 고르는 생년월일 입력",
+          "stage": "설정",
+          "parts": [
+            "생년월일",
+            "나이",
+            "프로필 입력"
+          ],
+          "note": "생일의 일, 월, 연도를 각각 고릅니다. 모바일에서는 세 선택 상자가 세로로 쌓이고, 마지막 칸 아래에 이 날짜로 나이를 계산한다고 안내합니다.",
+          "image": "",
+          "source": "https://app.chapter2dating.app/signup",
+          "kind": "공개 양식 캡처",
+          "id": "chapter2-ux-birthday",
+          "full": "images/chapter2-ux-birthday.webp",
+          "thumb": "images/chapter2-ux-birthday-sm.webp",
+          "width": 780,
+          "height": 672,
+          "mat": "#f0f0f1"
+        },
+        {
+          "title": "키를 구간 목록에서 선택",
+          "stage": "설정",
+          "parts": [
+            "키",
+            "단위",
+            "숫자 입력"
+          ],
+          "note": "Height 아래 Choose one을 열어 내 키가 속한 구간을 고릅니다. 각 구간에는 피트와 미터가 함께 적혀 있습니다.",
+          "image": "",
+          "source": "https://app.chapter2dating.app/signup",
+          "kind": "공개 양식 캡처",
+          "id": "chapter2-ux-number",
+          "full": "images/chapter2-ux-number.webp",
+          "thumb": "images/chapter2-ux-number-sm.webp",
+          "width": 780,
+          "height": 730,
+          "mat": "#f0f0f1"
+        }
+      ]
+    },
+    {
+      "id": "sequel",
+      "name": "시퀄",
+      "latin": "Sequel",
+      "market": "글로벌",
+      "type": "데이팅",
+      "why": "내 나이를 확인하는 단계와 원하는 상대의 나이 범위를 정하는 단계가 어떻게 다른지 보여줍니다.",
+      "flow": "가입 과정에서 생년월일로 계산한 나이를 확인하고, 선호 조건에서 만날 상대의 연령대를 정합니다.",
+      "sources": [
+        {
+          "label": "공식 사이트",
+          "url": "https://thesequelapp.com/"
+        },
+        {
+          "label": "공식 도움말 출처",
+          "url": "https://thesequelapp.freshdesk.com/support/solutions/articles/103000402692-how-to-register-on-the-site-app-"
+        }
+      ],
+      "screens": [
+        {
+          "title": "생일을 고르면 계산한 나이를 다시 확인",
+          "stage": "설정",
+          "parts": [
+            "생년월일",
+            "나이",
+            "프로필 입력"
+          ],
+          "note": "가입 중 생년월일 휠을 맞추면 계산된 나이가 아래쪽 확인 창에 뜹니다. 예시의 45세가 맞으면 보라색 버튼을 누르고, 고치려면 그 아래 Edit birthday를 선택합니다.",
+          "image": "https://s3-eu-central-1.amazonaws.com/euc-cdn.freshdesk.com/data/helpdesk/attachments/production/103315671928/original/9m1P7IEMXl8GH2TTqHYWJAVTbxMRfZVrWg.jpg?1778756473",
+          "source": "https://thesequelapp.freshdesk.com/support/solutions/articles/103000402692-how-to-register-on-the-site-app-",
+          "kind": "공식 도움말",
+          "id": "sequel-ux-birthday",
+          "full": "images/sequel-ux-birthday.webp",
+          "thumb": "images/sequel-ux-birthday-sm.webp",
+          "width": 973,
+          "height": 1850,
+          "mat": "#e3e3e4"
+        },
+        {
+          "title": "두 손잡이로 만나고 싶은 나이 정하기",
+          "stage": "설정",
+          "parts": [
+            "선호 나이",
+            "범위",
+            "필터"
+          ],
+          "note": "왼쪽 손잡이로 최저 나이, 오른쪽 손잡이로 최고 나이를 고릅니다. 레일 위에는 39~56이 표시되고 두 손잡이 사이만 보라색입니다. 아래 Continue로 넘어갑니다.",
+          "image": "https://s3-eu-central-1.amazonaws.com/euc-cdn.freshdesk.com/data/helpdesk/attachments/production/103315676209/original/LmHMZ6VJ5FXQPOXna9bHERWpap7XQ8k0yg.jpg?1778757005",
+          "source": "https://thesequelapp.freshdesk.com/support/solutions/articles/103000402692-how-to-register-on-the-site-app-",
+          "kind": "공식 도움말",
+          "id": "sequel-ux-range",
+          "full": "images/sequel-ux-range.webp",
+          "thumb": "images/sequel-ux-range-sm.webp",
+          "width": 956,
+          "height": 1850,
+          "mat": "#eeeff0"
+        }
+      ]
+    },
+    {
+      "id": "daydear",
+      "name": "데이디어",
+      "latin": "Daydear",
+      "market": "국내",
+      "type": "소개팅 신청",
+      "why": "생일 입력을 거치지 않고 나이를 바로 적는 공개 신청 양식입니다.",
+      "flow": "소개팅 신청에서 성별을 고르고 나이와 키를 각각 입력합니다.",
+      "sources": [
+        {
+          "label": "공식 사이트",
+          "url": "https://www.daydear.co.kr/"
+        },
+        {
+          "label": "공개 신청 양식",
+          "url": "https://www.daydear.co.kr/apply"
+        }
+      ],
+      "screens": [
+        {
+          "title": "생년월일 대신 나이를 바로 적는 칸",
+          "stage": "설정",
+          "parts": [
+            "생년월일",
+            "나이",
+            "프로필 입력"
+          ],
+          "note": "성별 아래 나이 칸에 숫자를 바로 적습니다. 그 아래에는 cm 단위가 붙은 키 입력칸이 따로 있습니다.",
+          "image": "",
+          "source": "https://www.daydear.co.kr/apply",
+          "kind": "공개 양식 캡처",
+          "id": "daydear-ux-birthday",
+          "full": "images/daydear-ux-birthday.webp",
+          "thumb": "images/daydear-ux-birthday-sm.webp",
+          "width": 780,
+          "height": 760,
+          "mat": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "ibam",
+      "name": "이밤",
+      "latin": "",
+      "market": "국내",
+      "type": "지역 매칭",
+      "why": "네 자리 출생연도 입력과 신청 가능한 연도 범위를 한 자리에서 볼 수 있습니다.",
+      "flow": "부산 1대1 소개팅 신청에서 출생연도와 거주 지역 등 기본 정보를 입력합니다.",
+      "sources": [
+        {
+          "label": "공식 사이트",
+          "url": "https://busan.ibam.kr/"
+        },
+        {
+          "label": "공개 신청 양식",
+          "url": "https://busan.ibam.kr/apply"
+        }
+      ],
+      "screens": [
+        {
+          "title": "출생연도 네 자리만 입력",
+          "stage": "설정",
+          "parts": [
+            "생년월일",
+            "나이",
+            "프로필 입력"
+          ],
+          "note": "1대1 소개팅 신청 첫 단계에서 1996처럼 출생연도 네 자리를 씁니다. 바로 아래에 신청 가능한 연도 범위를 표시하고, 그다음에 거주 지역을 묻습니다.",
+          "image": "",
+          "source": "https://busan.ibam.kr/apply",
+          "kind": "공개 양식 캡처",
+          "id": "ibam-ux-birthday",
+          "full": "images/ibam-ux-birthday.webp",
+          "thumb": "images/ibam-ux-birthday-sm.webp",
+          "width": 780,
+          "height": 672,
+          "mat": "#ccccce"
+        }
+      ]
+    },
+    {
+      "id": "signalssum",
+      "name": "시그널 소개팅",
+      "latin": "",
+      "market": "국내",
+      "type": "소개팅 신청",
+      "why": "필수인 키와 선택 항목인 몸무게를 어떻게 구분해 받는지 볼 수 있습니다.",
+      "flow": "프로필 등록의 신체 정보에서 키와 몸무게를 단위에 맞춰 입력합니다.",
+      "sources": [
+        {
+          "label": "공식 사이트",
+          "url": "https://www.signalssum.com/"
+        },
+        {
+          "label": "공개 신청 양식",
+          "url": "https://www.signalssum.com/register"
+        }
+      ],
+      "screens": [
+        {
+          "title": "단위를 붙인 키·몸무게 숫자 칸",
+          "stage": "설정",
+          "parts": [
+            "키",
+            "단위",
+            "숫자 입력"
+          ],
+          "note": "키는 cm, 몸무게는 kg로 적습니다. 두 칸을 나란히 두고 필수인 키에는 별표를, 선택 가능한 몸무게에는 ‘선택’을 붙였습니다. 170과 65는 입력 예시입니다.",
+          "image": "",
+          "source": "https://www.signalssum.com/register",
+          "kind": "공개 양식 캡처",
+          "id": "signalssum-ux-number",
+          "full": "images/signalssum-ux-number.webp",
+          "thumb": "images/signalssum-ux-number-sm.webp",
+          "width": 780,
+          "height": 980,
+          "mat": "#f1f1f1"
         }
       ]
     }
