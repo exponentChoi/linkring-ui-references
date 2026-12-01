@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcfbfd">
+  <meta name="description" content="국내외 데이팅 앱의 프로필 설정, 열람, 관심 표현 화면을 원본 출처와 함께 나란히 비교하는 링크링 UI 레퍼런스.">
+  <meta property="og:title" content="링크링 · 프로필 UI 레퍼런스">
+  <meta property="og:description" content="앱별 공식 화면을 찾아보고, 같은 단계의 UI를 나란히 비교하세요.">
+  <meta property="og:type" content="website">
+  <title>프로필 UI 레퍼런스 · 링크링</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#content" class="skip">본문으로 바로가기</a>
+  <header class="masthead">
+    <div class="frame header-inner">
+      <a class="brand" href="./" aria-label="링크링 레퍼런스 홈"><span class="rings" aria-hidden="true"></span><span>linkring</span></a>
+      <nav class="primary-nav" aria-label="자료실 메뉴">
+        <button type="button" data-view="screens">화면 모아보기</button>
+        <button type="button" data-view="apps">앱 디렉터리</button>
+        <button type="button" data-view="guide">링크링 적용안</button>
+      </nav>
+      <button class="saved-link" type="button" data-view="saved"><span class="bookmark-icon" aria-hidden="true"></span><span>저장한 화면</span><b id="saved-count">0</b></button>
+    </div>
+  </header>
+  <main id="content" class="frame" tabindex="-1">
+    <section class="intro" aria-labelledby="page-title">
+      <div><h1 id="page-title">프로필 UI 레퍼런스</h1><p id="page-lede">데이팅 앱에서 나를 소개하고, 상대를 알아보고, 관심을 보내는 화면을 비교하세요.</p></div>
+      <dl id="totals" class="totals" aria-label="전체 자료 규모"></dl>
+    </section>
+    <section id="library" class="library" aria-label="레퍼런스 라이브러리">
+      <aside class="rail" aria-label="화면 필터">
+        <div class="rail-title">화면 단계</div>
+        <div id="stages" class="stage-list" role="group" aria-label="화면 단계"></div>
+        <details id="more-filters" class="more-filters" open>
+          <summary>상세 필터<span class="chevron" aria-hidden="true"></span></summary>
+          <div class="select-fields">
+            <label>지역<select id="market"></select></label>
+            <label>앱<select id="app-filter"></select></label>
+            <label>컴포넌트<select id="component"></select></label>
+            <label>자료 유형<select id="source-kind"></select></label>
+          </div>
+        </details>
+        <button type="button" id="reset-filters" class="quiet reset" hidden>필터 초기화</button>
+      </aside>
+      <div class="collection">
+        <div class="toolbar">
+          <h2 id="result-heading" class="result-heading" aria-live="polite">화면 목록</h2>
+          <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" autocomplete="off" placeholder="앱, 화면, 컴포넌트 검색" aria-label="앱, 화면, 컴포넌트 검색"></label>
+        </div>
+        <div id="app-context" hidden></div>
+        <div id="screen-grid" class="screen-grid"></div>
+        <div id="more-row" class="more-row" hidden><span id="shown-count"></span><button type="button" class="button light" id="load-more">화면 더 보기</button></div>
+      </div>
+    </section>
+    <section id="directory" aria-label="앱 디렉터리" hidden>
+      <div class="directory-tools"><div id="regions" class="pills" role="group" aria-label="지역별 앱"></div><label class="search"><span class="search-icon" aria-hidden="true"></span><input id="directory-search" type="search" placeholder="앱 이름이나 탐색 방식 검색" aria-label="앱 이름이나 탐색 방식 검색"></label></div>
+      <div id="directory-count" class="small-count" aria-live="polite"></div>
+      <div id="app-grid" class="app-grid"></div>
+    </section>
+    <section id="guide" aria-label="링크링 적용안" hidden></section>
+    <footer><div><strong>링크링 디자인 리서치</strong><p>각 화면의 권리는 해당 서비스와 권리자에게 있습니다. 확대 보기에서 공식 자료와 원본 이미지를 확인할 수 있습니다.</p><p>2026년 12월 1일 확인 · 공식 도움말, 제품 소개 및 개발자가 등록한 스토어 이미지 기준</p></div><div class="footer-links"><a href="https://muscle-mon-team.github.io/game-art-references/" target="_blank" rel="noopener noreferrer">FRAME 게임 아트 레퍼런스</a><a href="https://github.com/muscle-mon-team/linkring-ui-references" target="_blank" rel="noopener noreferrer">GitHub 저장소</a></div></footer>
+  </main>
+  <div id="dock" class="dock" hidden><span id="dock-label"></span><button type="button" id="clear-compare" class="dock-clear">비우기</button><button type="button" id="open-compare" class="dock-button">나란히 비교</button></div>
+  <dialog id="viewer" class="viewer" aria-labelledby="viewer-title"></dialog>
+  <dialog id="comparison" class="comparison" aria-labelledby="compare-title"></dialog>
+  <p id="notice" class="notice" role="status" hidden></p>
+  <noscript>화면 조회와 필터를 사용하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
+</body>
+</html>
