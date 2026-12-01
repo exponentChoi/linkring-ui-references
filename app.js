@@ -425,7 +425,7 @@ function pick(id) {
   syncActions();
 }
 async function copyLink() {
-  const url=new URL('https://muscle-mon-team.github.io/linkring-ui-references/');
+  const url=new URL(document.querySelector('link[rel="canonical"]').href);
   url.search=urlFor(route).search;
   try {
     await navigator.clipboard.writeText(url.href); toast('공유 링크를 복사했어요.');
