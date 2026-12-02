@@ -67,11 +67,16 @@ function galleryCard(shot, style, index) {
   const art = closeup
     ? studyImage(shot,ref,layout?.box,title,index<3)
     : `<span class="gallery-original">${imageTag(shot,{original:true,eager:index<3})}</span>`;
-  const heading = style ? 'h2' : 'h3';
-  const appLink = style ? `<a href="${escapeHTML(urlFor(galleryState('apps',shot.app.id)).search)}" data-gallery-app="${shot.app.id}">${escapeHTML(shot.app.name)}</a><span aria-hidden="true"> · </span>` : '';
+  const uiTag = !style && (shot.parts.find(part =>
+    /MBTI|라디오 버튼|체크박스|선택 상자|바텀시트|드롭다운|슬라이더|탭바|미리보기|액션 시트/.test(part)
+  ) || shot.parts[0]);
+  const caption = style ? `<div class="gallery-caption"><div class="gallery-byline">
+    <a href="${escapeHTML(urlFor(galleryState('apps',shot.app.id)).search)}" data-gallery-app="${shot.app.id}">${escapeHTML(shot.app.name)}</a>
+    <span aria-hidden="true"> · </span>${labels[shot.stage]}</div><h2>${escapeHTML(title)}</h2></div>` : '';
   return `<article class="gallery-card" data-inspect-card="${shot.id}">
-    <button type="button" class="gallery-picture" style="--mat:${shot.mat};--media-ratio:${ratio}" data-action="inspect" data-id="${shot.id}" aria-expanded="false" aria-label="${escapeHTML(shot.app.name+' '+title+' 원본 펼치기')}">${art}</button>
-    <div class="gallery-caption"><div class="gallery-byline">${appLink}${labels[shot.stage]}</div><${heading}>${escapeHTML(title)}</${heading}></div></article>`;
+    <button type="button" class="gallery-picture" style="--mat:${shot.mat};--media-ratio:${ratio}" data-action="inspect" data-id="${shot.id}" aria-expanded="false" aria-label="${escapeHTML(shot.app.name+' '+title+' 원본 펼치기')}"${uiTag ? ` aria-describedby="ui-tag-${shot.id}"` : ''}>
+      ${art}${uiTag ? `<span class="app-tag-row"><span class="app-ui-tag" id="ui-tag-${shot.id}">${escapeHTML(uiTag)}</span></span>` : ''}
+    </button>${caption}</article>`;
 }
 
 function galleryExtras(style) {
@@ -113,7 +118,6 @@ function renderAppStack() {
     <section class="app-group" id="gallery-app-${app.id}" aria-labelledby="app-heading-${app.id}">
       <header class="app-group-heading">
         <h2 id="app-heading-${app.id}" tabindex="-1">${escapeHTML(app.name)}</h2>
-        <span>${escapeHTML(markets[app.market])} · 화면 ${screens.length}장</span>
       </header>
       <div class="app-screen-grid browse-grid">
         ${screens.map((shot,index) => galleryCard(shot,null,position === 0 ? index : Infinity)).join('')}

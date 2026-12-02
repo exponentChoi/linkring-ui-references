@@ -52,7 +52,7 @@ body[data-view=styles] .gallery-picture {aspect-ratio:clamp(.95,var(--media-rati
 .gallery-byline {font-size:.81rem;line-height:1.5;color:var(--muted)}
 .gallery-byline a {color:var(--purple);text-decoration:none;font-weight:680}
 .gallery-byline a:hover {text-decoration:underline}
-.gallery-caption :is(h2,h3) {margin:2px 0 0;font-size:clamp(1rem,1.16vw,1.17rem);letter-spacing:-.04em;line-height:1.44;font-weight:680}
+.gallery-caption h2 {margin:2px 0 0;font-size:clamp(1rem,1.16vw,1.17rem);letter-spacing:-.04em;line-height:1.44;font-weight:680}
 #gallery-support:not(:empty) {border-top:1px solid var(--line);margin-top:27px;padding-top:15px}
 .gallery-demo>summary {width:fit-content;cursor:pointer;color:var(--purple);font-size:.93rem;font-weight:630;padding:7px 0}
 .gallery-demo .practice {margin-top:7px}
@@ -97,7 +97,7 @@ body[data-view=styles] .gallery-picture {aspect-ratio:clamp(.95,var(--media-rati
   .gallery-picture {border-radius:8px}
   body[data-view=styles] .gallery-picture {aspect-ratio:clamp(.75,var(--media-ratio),2)}
   .gallery-caption {padding:6px 1px 0}
-  .gallery-caption :is(h2,h3) {font-size:.96rem;line-height:1.42}
+  .gallery-caption h2 {font-size:.96rem;line-height:1.42}
   .gallery-byline {font-size:.78rem}
   #browse-grid .inline-inspector {scroll-margin-top:72px}
 }
@@ -123,12 +123,33 @@ body[data-view=apps] .browse-shell {display:block}
   scroll-margin-top:58px;
 }
 .app-group + .app-group {border-top:1px solid var(--line)}
-.app-group-heading {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:14px}
+.app-group-heading {margin-bottom:14px}
 .app-group-heading h2 {font-size:clamp(1.28rem,2.2vw,2rem);line-height:1.2;letter-spacing:-.045em}
-.app-group-heading span {font-size:.86rem;color:var(--muted)}
 .app-screen-grid.browse-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:22px clamp(10px,1.4vw,20px)}
 .app-screen-grid .gallery-card {--card-span:1}
-.app-screen-grid .gallery-picture {aspect-ratio:clamp(.68,var(--media-ratio),2)}
+.app-screen-grid .gallery-picture {aspect-ratio:auto;max-height:none}
+.app-screen-grid .gallery-original {
+  position:relative;
+  inset:auto;
+  height:auto;
+  aspect-ratio:clamp(.68,var(--media-ratio),2);
+  max-height:530px;
+  container-type:normal;
+}
+.app-stack.large .gallery-original {max-height:720px}
+.app-tag-row {display:flex;justify-content:flex-end;padding:0 6px 6px}
+.app-ui-tag {
+  max-width:100%;
+  padding:3px 7px;
+  border:1px solid #261b3524;
+  border-radius:5px;
+  background:#fff;
+  color:#4d3e59;
+  font-size:.75rem;
+  font-weight:650;
+  line-height:1.35;
+  text-align:right;
+}
 .app-stack.large .app-screen-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 .app-stack .inline-inspector {scroll-margin-top:58px}
 @media(max-width:1040px) {
