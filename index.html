@@ -14,14 +14,14 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="patterns.css?v=reading-1">
   <link rel="stylesheet" href="reading.css?v=gallery-1">
-  <link rel="stylesheet" href="gallery.css?v=app-search-1">
+  <link rel="stylesheet" href="gallery.css?v=app-stack-1">
   <script src="catalog.js?v=20261201-ux" defer></script>
   <script src="pattern-references.js" defer></script>
   <script src="patterns.js?v=gallery-1" defer></script>
-  <script src="reading.js?v=gallery-1" defer></script>
+  <script src="reading.js?v=app-stack-1" defer></script>
   <script src="gallery-styles.js?v=gallery-1" defer></script>
-  <script src="gallery.js?v=app-search-1" defer></script>
-  <script src="app.js?v=gallery-1" defer></script>
+  <script src="gallery.js?v=app-stack-1" defer></script>
+  <script src="app.js?v=app-stack-1" defer></script>
 </head>
 <body>
   <a href="#content" class="skip">본문으로 바로가기</a>
@@ -66,18 +66,16 @@
       </div>
     </section>
     <section id="browse" class="browse-shell" aria-label="레퍼런스 갤러리">
-      <aside class="browse-rail" aria-labelledby="chooser-title">
-        <div class="chooser-label"><h2 id="chooser-title">앱 목록</h2><span id="chooser-total"></span></div>
-        <label class="search browse-search"><span class="search-icon" aria-hidden="true"></span><input id="chooser-search" type="search" autocomplete="off" aria-label="앱 목록 검색" placeholder="앱 이름 검색"></label>
+      <aside id="style-chooser" class="browse-rail" aria-labelledby="chooser-title">
+        <div class="chooser-label"><h2 id="chooser-title">UI 스타일</h2><span id="chooser-total"></span></div>
+        <label class="search browse-search"><span class="search-icon" aria-hidden="true"></span><input id="chooser-search" type="search" autocomplete="off" aria-label="스타일 검색" placeholder="스타일 검색"></label>
         <div class="mobile-chooser">
-          <button type="button" id="chooser-toggle" aria-expanded="false" aria-controls="chooser-body"><span id="chooser-toggle-label">모든 앱</span><span class="chevron" aria-hidden="true"></span></button>
+          <button type="button" id="chooser-toggle" aria-expanded="false" aria-controls="chooser-body"><span id="chooser-toggle-label">스타일 선택</span><span class="chevron" aria-hidden="true"></span></button>
           <nav id="quick-choices" aria-label="빠른 선택"></nav>
         </div>
         <div id="chooser-body">
-          <label id="browse-region-field"><span class="visually-hidden">앱 지역</span><select id="browse-region"></select></label>
           <a class="skip" href="#gallery-title">화면 목록으로 바로가기</a>
-          <p id="app-search-count" role="status" hidden></p>
-          <nav id="browse-options" aria-label="선택할 앱"></nav>
+          <nav id="browse-options" aria-label="선택할 스타일"></nav>
         </div>
       </aside>
       <section class="browse-results" aria-labelledby="gallery-title">
@@ -85,6 +83,10 @@
           <div><h1 id="gallery-title" tabindex="-1">링크링 UI 레퍼런스</h1><p id="gallery-meta" aria-live="polite"></p></div>
           <button type="button" id="gallery-size" class="gallery-size" aria-pressed="false"><span class="size-icon" aria-hidden="true"></span><span id="gallery-size-label">크게 보기</span></button>
         </header>
+        <div id="app-gallery-tools" hidden>
+          <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="app-gallery-search" type="search" autocomplete="off" aria-label="앱 이름 검색" placeholder="앱 이름 검색"></label>
+          <label><span class="visually-hidden">앱 지역</span><select id="browse-region"></select></label>
+        </div>
         <div id="browse-grid" class="browse-grid"></div>
         <div id="gallery-support"></div>
       </section>

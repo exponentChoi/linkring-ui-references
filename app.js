@@ -183,7 +183,8 @@ function menuView(view) {
 }
 function showApp(id) {
   showChooser(false);
-  change(galleryState('apps',id),{method:'push',scroll:true});
+  change(galleryState('apps',id),{method:'push'});
+  scrollToApp(true);
 }
 function safeLink(url,label) {
   if (!/^https?:\/\//i.test(url)) return '';
@@ -549,4 +550,5 @@ if (address.searchParams.get('view') === 'patterns' || address.searchParams.has(
 }
 renderContent();
 renderOverlay();
+if (route.view === 'apps' && route.app && !route.screen && !route.compare) scrollToApp();
 followGalleryCase();

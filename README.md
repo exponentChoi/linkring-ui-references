@@ -2,7 +2,7 @@
 
 국내외 데이팅 앱, 소개팅 신청 서비스와 인접 사례 85곳의 실제 화면 256장을 담았습니다. [공개 갤러리](https://exponentchoi.github.io/linkring-ui-references/)
 
-- **앱별 보기**에서 앱을 고르면 수록된 화면 전체가 원래 자료 순서로 이어집니다. 목록에서 한국어 이름과 영문 이름을 검색할 수 있습니다. [힌지 화면](https://exponentchoi.github.io/linkring-ui-references/?view=apps&app=hinge)
+- **앱별 보기**에서 앱 이름 아래에 화면을 모아 보여줍니다. 스크롤해 다음 앱을 보거나 한국어·영문 이름으로 검색할 수 있습니다. [힌지 화면](https://exponentchoi.github.io/linkring-ui-references/?view=apps&app=hinge)
 - **컴포넌트·UI/UX별 보기**에서 하단 탭바, 라디오 버튼, 드롭다운 등 37가지 스타일 중 하나를 고르면 해당 사례가 모두 나옵니다. 실제 조작부를 확인한 사례는 확대된 부분을 먼저 보여줍니다. [하단 탭바](https://exponentchoi.github.io/linkring-ui-references/?view=styles&style=tabs)
 
 ‘크게 보기’로 갤러리 크기를 바꿀 수 있습니다. 이미지를 누르면 같은 자리에서 원본과 공식 출처를 확인하고 해당 화면을 저장하거나 공유할 수 있습니다. 입력과 반응을 다루는 스타일에는 직접 조작할 수 있는 링크링 예시도 있습니다.

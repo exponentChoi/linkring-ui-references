@@ -1,7 +1,6 @@
 'use strict';
 
-let chooserListKey = '';
-let appListScroll = 0;
+let chooserListKey = null;
 let selectedGalleryKey = '';
 let galleryRows = [];
 let largeGallery = false;
@@ -23,69 +22,30 @@ function galleryState(view, id, keepSearch=false) {
 function choiceLink(item, quick=false) {
   const url = urlFor(galleryState(route.view,item.id,true));
   const count = quick ? '' : `<span class="choice-count" aria-hidden="true">${item.screens.length}</span>`;
-  const thumb = route.view === 'apps' && !quick
-    ? `<span class="app-choice-preview" aria-hidden="true" style="--mat:${item.screens[0].mat}"><img src="${escapeHTML(item.screens[0].thumb)}" alt="" loading="lazy" decoding="async"></span>`
-    : '';
-  return `<a href="${escapeHTML(url.search)}" data-choice="${item.id}" class="gallery-choice">${thumb}<span class="choice-name">${escapeHTML(item.name)}</span>${count}</a>`;
+  return `<a href="${escapeHTML(url.search)}" data-choice="${item.id}" class="gallery-choice"><span>${escapeHTML(item.name)}</span>${count}</a>`;
 }
 
-function showChooser(open, focus=true) {
-  const options = $('browse-options');
-  const mobileApps = route.view === 'apps' && window.matchMedia('(max-width:760px)').matches;
-  if (mobileApps && !open && $('browse').classList.contains('choosing')) appListScroll = options.scrollTop;
+function showChooser(open) {
   $('browse').classList.toggle('choosing', open);
   $('chooser-toggle').setAttribute('aria-expanded', String(open));
-  if (open && mobileApps) {
-    options.scrollTop = appListScroll;
-    if (focus) $('chooser-toggle').focus({preventScroll:true});
-  } else if (open && focus) {
-    $('chooser-search').focus({preventScroll:true});
-  }
+  if (open) $('chooser-search').focus({preventScroll:true});
 }
 
 function renderChooser(matches, active) {
-  const byApp = route.view === 'apps';
-  const key = JSON.stringify([route.view, route.q, route.market]);
-  if (chooserListKey !== key) {
-    chooserListKey = key;
-    $('chooser-title').textContent = byApp ? '앱 목록' : 'UI 스타일';
-    $('chooser-total').textContent = String(byApp ? apps.length : stylesById.size);
-    $('chooser-toggle-label').textContent = byApp ? `전체 앱 ${apps.length}개` : '스타일 선택';
-    $('browse-options').setAttribute('aria-label', byApp ? '선택할 앱' : '선택할 스타일');
-    const search = $('chooser-search');
-    search.placeholder = byApp ? '앱 이름 검색' : '스타일 검색';
-    search.setAttribute('aria-label', search.placeholder);
-    if (search.value !== route.q) search.value = route.q;
-    $('browse-region-field').hidden = !byApp;
-    $('app-search-count').hidden = !byApp || !(route.q || route.market);
-    if (byApp) {
-      fillSelect('browse-region', Object.entries(markets), '모든 지역', route.market);
-      $('app-search-count').textContent = `검색 결과 ${matches.length}개`;
-    }
-    let options;
-    if (!matches.length) {
-      options = '<p class="chooser-empty">검색 결과가 없어요. <button type="button" data-clear-chooser>검색 초기화</button></p>';
-    } else if (byApp) {
-      options = matches.map(item => choiceLink(item)).join('');
-    } else {
-      options = Object.keys(styleSections).map(section => {
-        const group = matches.filter(style => style.section === section);
-        return group.length ? `<div class="style-group"><h3>${escapeHTML(section)}</h3>${group.map(item => choiceLink(item)).join('')}</div>` : '';
-      }).join('');
-    }
-    $('browse-options').innerHTML = options;
+  if (chooserListKey !== route.q) {
+    chooserListKey = route.q;
+    $('chooser-search').value = route.q;
+    const groups = Object.keys(styleSections).map(section => {
+      const group = matches.filter(style => style.section === section);
+      return group.length ? `<div class="style-group"><h3>${escapeHTML(section)}</h3>${group.map(item => choiceLink(item)).join('')}</div>` : '';
+    });
+    $('browse-options').innerHTML = matches.length ? groups.join('') : '<p class="chooser-empty">검색 결과가 없어요. <button type="button" data-clear-chooser>검색 초기화</button></p>';
     $('browse-options').scrollTop = 0;
-    if (byApp) {
-      appListScroll = 0;
-      $('quick-choices').replaceChildren();
-    }
   }
 
-  if (!byApp) {
-    const shortcuts = ['tabs','radio','check','mbti','birthday','grid','sheet'].map(id => matches.find(item => item.id === id)).filter(Boolean);
-    const quick = active ? [active,...shortcuts.filter(item => item !== active)] : shortcuts;
-    $('quick-choices').innerHTML = quick.map(item => choiceLink(item,true)).join('');
-  }
+  const shortcuts = ['tabs','radio','check','mbti','birthday','grid','sheet'].map(id => matches.find(item => item.id === id)).filter(Boolean);
+  const quick = active ? [active,...shortcuts.filter(item => item !== active)] : shortcuts;
+  $('quick-choices').innerHTML = quick.map(item => choiceLink(item,true)).join('');
   for (const link of $('browse').querySelectorAll('[data-choice]')) {
     if (link.dataset.choice === active?.id) link.setAttribute('aria-current','true');
     else link.removeAttribute('aria-current');
@@ -103,15 +63,15 @@ function galleryCard(shot, style, index) {
   } else if (ref?.crop) {
     ratio = ref.crop.w/ref.crop.h;
   }
-  const wide = !style && ratio > 1.15;
   const title = closeup ? (layout?.label || controlCaptions[shot.id]?.[0] || ref.title) : shot.title;
   const art = closeup
     ? studyImage(shot,ref,layout?.box,title,index<3)
     : `<span class="gallery-original">${imageTag(shot,{original:true,eager:index<3})}</span>`;
+  const heading = style ? 'h2' : 'h3';
   const appLink = style ? `<a href="${escapeHTML(urlFor(galleryState('apps',shot.app.id)).search)}" data-gallery-app="${shot.app.id}">${escapeHTML(shot.app.name)}</a><span aria-hidden="true"> · </span>` : '';
-  return `<article class="gallery-card${wide?' wide-original':''}" data-inspect-card="${shot.id}">
+  return `<article class="gallery-card" data-inspect-card="${shot.id}">
     <button type="button" class="gallery-picture" style="--mat:${shot.mat};--media-ratio:${ratio}" data-action="inspect" data-id="${shot.id}" aria-expanded="false" aria-label="${escapeHTML(shot.app.name+' '+title+' 원본 펼치기')}">${art}</button>
-    <div class="gallery-caption"><div class="gallery-byline">${appLink}${labels[shot.stage]}</div><h2>${escapeHTML(title)}</h2></div></article>`;
+    <div class="gallery-caption"><div class="gallery-byline">${appLink}${labels[shot.stage]}</div><${heading}>${escapeHTML(title)}</${heading}></div></article>`;
 }
 
 function galleryExtras(style) {
@@ -132,45 +92,86 @@ function galleryExtras(style) {
   target.querySelector('[data-reset-practice]').onclick = mount;
 }
 
+function renderAppStack() {
+  const search = $('app-gallery-search');
+  if (search.value !== route.q) search.value = route.q;
+  $('browse-region').value = route.market;
+  const query = normalize(route.q);
+  const matches = appsByScreenCount.filter(app =>
+    (!route.market || app.market === route.market) && normalize([app.name,app.latin].join(' ')).includes(query)
+  );
+  const groups = matches.map(app => ({
+    app,
+    screens:app.screens.map(screen => shotById.get(screen.id))
+  }));
+  galleryRows = groups.flatMap(group => group.screens);
+  $('gallery-title').textContent = '앱별 화면';
+  $('gallery-meta').textContent = `앱 ${matches.length}개 · 화면 ${galleryRows.length}장`;
+  $('gallery-size').hidden = !groups.length;
+  document.title = '앱별 화면 · 링크링';
+  $('browse-grid').innerHTML = groups.length ? groups.map(({app,screens},position) => `
+    <section class="app-group" id="gallery-app-${app.id}" aria-labelledby="app-heading-${app.id}">
+      <header class="app-group-heading">
+        <h2 id="app-heading-${app.id}" tabindex="-1">${escapeHTML(app.name)}</h2>
+        <span>${escapeHTML(markets[app.market])} · 화면 ${screens.length}장</span>
+      </header>
+      <div class="app-screen-grid browse-grid">
+        ${screens.map((shot,index) => galleryCard(shot,null,position === 0 ? index : Infinity)).join('')}
+      </div>
+    </section>`).join('') : '<p class="chooser-empty">조건에 맞는 앱이 없어요. <button type="button" data-clear-chooser>검색 초기화</button></p>';
+}
+
 function renderBrowse() {
   const byApp = route.view === 'apps';
-  const all = byApp ? appsByScreenCount : [...stylesById.values()];
-  const query = normalize(route.q);
-  const matches = all.filter(item => {
-    if (byApp && route.market && item.market !== route.market) return false;
-    const text = byApp ? [item.name,item.latin,item.type,item.market] : [item.name,item.id,item.section,item.keywords];
-    return normalize(text.join(' ')).includes(query);
-  });
-  const activeId = byApp ? route.app : route.style;
-  const active = byApp ? appById.get(activeId) || all[0] : matches.find(item => item.id === activeId) || matches[0];
-  renderChooser(matches, active);
-  const state = galleryState(route.view,active?.id || '',true);
-  lastGalleryState.set(route.view,state);
+  $('style-chooser').hidden = byApp;
+  $('app-gallery-tools').hidden = !byApp;
+  $('browse-grid').classList.toggle('app-stack',byApp);
   const navLink = document.querySelector('.primary-nav [data-view="'+route.view+'"]');
+  if (byApp) {
+    const key = JSON.stringify(['apps',route.q,route.market]);
+    if (key !== selectedGalleryKey) {
+      selectedGalleryKey = key;
+      delete $('browse').dataset.selection;
+      galleryExtras(null);
+      renderAppStack();
+    }
+    return;
+  }
+  const query = normalize(route.q);
+  const matches = [...stylesById.values()].filter(style =>
+    normalize([style.name,style.id,style.section,style.keywords].join(' ')).includes(query)
+  );
+  const active = matches.find(style => style.id === route.style) || matches[0];
+  renderChooser(matches, active);
+  const state = galleryState('styles',active?.id || '',true);
+  lastGalleryState.set('styles',state);
   navLink.href = urlFor(state);
-  const key = route.view + '/' + (active?.id || '');
-  document.title = active ? `${active.name} · ${byApp?'앱별 보기':'UI 스타일별 보기'} · 링크링` : '검색 결과 · 링크링';
+  const key = 'styles/' + (active?.id || '');
+  document.title = active ? `${active.name} · UI 스타일별 보기 · 링크링` : '검색 결과 · 링크링';
   if (selectedGalleryKey === key) return;
   selectedGalleryKey = key;
   const options = $('browse-options');
   const currentLink = options.querySelector('[aria-current]');
-  if (!byApp && currentLink && options.clientHeight) {
+  if (currentLink && options.clientHeight) {
     const bounds = options.getBoundingClientRect();
     const row = currentLink.getBoundingClientRect();
     if (row.top < bounds.top) options.scrollTop += row.top-bounds.top;
     else if (row.bottom > bounds.bottom) options.scrollTop += row.bottom-bounds.bottom;
   }
-  const style = byApp ? null : active;
-  galleryRows = !active ? [] : byApp ? active.screens.map(screen => shotById.get(screen.id)) : active.screens;
+  galleryRows = active?.screens || [];
   $('browse').dataset.selection = active?.id || '';
   $('gallery-title').textContent = active?.name || '검색 결과가 없어요';
-  const detail = !active ? [] : byApp
-    ? [active.latin && active.latin.toLowerCase() !== active.name.toLowerCase() ? active.latin : '',markets[active.market]]
-    : [active.section, `앱 ${new Set(galleryRows.map(shot => shot.app.id)).size}개`];
-  $('gallery-meta').textContent = active ? [...detail.filter(Boolean),`화면 ${galleryRows.length}장`].join(' · ') : '다른 검색어나 지역을 선택해 보세요.';
+  $('gallery-meta').textContent = active ? `${active.section} · 앱 ${new Set(galleryRows.map(shot => shot.app.id)).size}개 · 화면 ${galleryRows.length}장` : '다른 검색어로 찾아보세요.';
   $('gallery-size').hidden = !active;
-  $('browse-grid').innerHTML = galleryRows.map((shot,index) => galleryCard(shot,style,index)).join('');
-  galleryExtras(style);
+  $('browse-grid').innerHTML = galleryRows.map((shot,index) => galleryCard(shot,active,index)).join('');
+  galleryExtras(active);
+}
+
+function scrollToApp(focus=false) {
+  const group = $('gallery-app-'+route.app);
+  if (!group) return;
+  group.scrollIntoView({block:'start',behavior:'instant'});
+  if (focus) group.querySelector('h2').focus({preventScroll:true});
 }
 
 function followGalleryCase() {
@@ -182,46 +183,40 @@ function followGalleryCase() {
 }
 
 function initBrowse() {
-  $('chooser-toggle').onclick = () => {
-    const open = $('chooser-toggle').getAttribute('aria-expanded') !== 'true';
-    if (open && route.view === 'apps' && (route.q || route.market)) change({q:'',market:''});
-    showChooser(open);
-  };
-  $('browse').querySelector('.browse-rail').addEventListener('keydown', event => {
+  $('chooser-total').textContent = stylesById.size;
+  fillSelect('browse-region',Object.entries(markets),'모든 지역',route.market);
+  $('chooser-toggle').onclick = () => showChooser($('chooser-toggle').getAttribute('aria-expanded') !== 'true');
+  $('style-chooser').addEventListener('keydown', event => {
     if (event.key === 'Escape' && $('browse').classList.contains('choosing')) {
       showChooser(false);
       $('chooser-toggle').focus();
     }
   });
-  $('chooser-search').oninput = event => {
-    change({q:event.target.value});
-    if (route.view === 'apps' && window.matchMedia('(max-width:760px)').matches) showChooser(true,false);
-  };
-  $('browse-region').onchange = event => change({market:event.target.value});
+  $('chooser-search').oninput = event => change({q:event.target.value});
+  $('app-gallery-search').oninput = event => change({q:event.target.value,app:''},{scroll:true});
+  $('browse-region').onchange = event => change({market:event.target.value,app:''},{scroll:true});
   $('gallery-size').onclick = () => {
     largeGallery = !largeGallery;
     $('browse-grid').classList.toggle('large',largeGallery);
     $('gallery-size').setAttribute('aria-pressed',String(largeGallery));
     $('gallery-size-label').textContent = largeGallery ? '기본 크기' : '크게 보기';
-    if (inspection?.grid === $('browse-grid')) placeAfterRow(inspection.grid,inspection.cell,inspection.panel,'[data-inspect-card]');
+    if ($('browse-grid').contains(inspection?.cell || null)) placeAfterRow(inspection.grid,inspection.cell,inspection.panel,'[data-inspect-card]');
   };
   $('browse').addEventListener('click', event => {
     const link = event.target.closest('a[data-choice],a[data-gallery-app]');
     if (link) {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button !== 0) return;
       event.preventDefault();
-      const state = link.dataset.galleryApp ? galleryState('apps',link.dataset.galleryApp) : galleryState(route.view,link.dataset.choice,true);
-      const fromMobile = window.matchMedia('(max-width:760px)').matches;
-      const changingApp = route.view === 'apps' && Boolean(link.dataset.choice);
-      const title = $('gallery-title');
-      const mast = document.querySelector('.masthead');
-      const galleryAboveViewport = title.getBoundingClientRect().top < mast.getBoundingClientRect().bottom;
+      if (link.dataset.galleryApp) {
+        showApp(link.dataset.galleryApp);
+        return;
+      }
       showChooser(false);
-      change(state,{method:'push',scroll:!changingApp || galleryAboveViewport});
-      if (fromMobile || link.dataset.galleryApp) title.focus({preventScroll:true});
+      change(galleryState('styles',link.dataset.choice,true),{method:'push',scroll:true});
+      if (window.matchMedia('(max-width:760px)').matches) $('gallery-title').focus({preventScroll:true});
     } else if (event.target.closest('[data-clear-chooser]')) {
-      change({q:'',market:''});
-      $('chooser-search').focus();
+      change({q:'',market:''},{scroll:route.view === 'apps'});
+      $(route.view === 'apps' ? 'app-gallery-search' : 'chooser-search').focus();
     }
   });
 }

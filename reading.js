@@ -150,7 +150,7 @@ function inspectScreen(button) {
   if (inspection?.cell===cell) {closeInspection(true);return;}
   closeInspection();
   const shot=shotById.get(button.dataset.id);
-  const inGallery=cell.parentElement===$('browse-grid');
+  const inGallery=$('browse-grid').contains(cell);
   const style=inGallery && route.view==='styles' ? stylesById.get($('browse').dataset.selection) : null;
   const ref=inGallery ? style?.references.get(shot.id) : evidenceByScreen.get(shot.id);
   const caption=ref?.title || shot.title;
@@ -193,7 +193,7 @@ function inspectScreen(button) {
     viewport.scrollTo(0,0);
   };
   panel.querySelector('[data-copy-case]').onclick=()=>{
-    if (inGallery) copyLink(galleryState(route.view,$('browse').dataset.selection),'case-'+shot.id);
+    if (inGallery) copyLink(galleryState(route.view,route.view==='apps' ? shot.app.id : $('browse').dataset.selection),'case-'+shot.id);
     else copyLink({...route,screen:shot.id,compare:''});
   };
   panel.onkeydown=event=>{if(event.key==='Escape'){event.preventDefault();closeInspection(true);}};
