@@ -29,7 +29,7 @@ function choiceLink(item, quick=false) {
   return `<a href="${escapeHTML(url.search)}" data-choice="${item.id}" class="gallery-choice">${thumb}<span class="choice-name">${escapeHTML(item.name)}</span>${count}</a>`;
 }
 
-function showChooser(open) {
+function showChooser(open, focus=true) {
   const options = $('browse-options');
   const mobileApps = route.view === 'apps' && window.matchMedia('(max-width:760px)').matches;
   if (mobileApps && !open && $('browse').classList.contains('choosing')) appListScroll = options.scrollTop;
@@ -37,8 +37,8 @@ function showChooser(open) {
   $('chooser-toggle').setAttribute('aria-expanded', String(open));
   if (open && mobileApps) {
     options.scrollTop = appListScroll;
-    $('chooser-toggle').focus({preventScroll:true});
-  } else if (open) {
+    if (focus) $('chooser-toggle').focus({preventScroll:true});
+  } else if (open && focus) {
     $('chooser-search').focus({preventScroll:true});
   }
 }
@@ -50,14 +50,18 @@ function renderChooser(matches, active) {
     chooserListKey = key;
     $('chooser-title').textContent = byApp ? '앱 목록' : 'UI 스타일';
     $('chooser-total').textContent = String(byApp ? apps.length : stylesById.size);
-    $('chooser-toggle-label').textContent = byApp ? '앱 선택' : '스타일 선택';
+    $('chooser-toggle-label').textContent = byApp ? `전체 앱 ${apps.length}개` : '스타일 선택';
     $('browse-options').setAttribute('aria-label', byApp ? '선택할 앱' : '선택할 스타일');
     const search = $('chooser-search');
     search.placeholder = byApp ? '앱 이름 검색' : '스타일 검색';
     search.setAttribute('aria-label', search.placeholder);
     if (search.value !== route.q) search.value = route.q;
     $('browse-region-field').hidden = !byApp;
-    if (byApp) fillSelect('browse-region', Object.entries(markets), '모든 지역', route.market);
+    $('app-search-count').hidden = !byApp || !(route.q || route.market);
+    if (byApp) {
+      fillSelect('browse-region', Object.entries(markets), '모든 지역', route.market);
+      $('app-search-count').textContent = `검색 결과 ${matches.length}개`;
+    }
     let options;
     if (!matches.length) {
       options = '<p class="chooser-empty">검색 결과가 없어요. <button type="button" data-clear-chooser>검색 초기화</button></p>';
@@ -73,8 +77,7 @@ function renderChooser(matches, active) {
     $('browse-options').scrollTop = 0;
     if (byApp) {
       appListScroll = 0;
-      $('quick-choices').innerHTML = matches.slice(0,6).map(item => choiceLink(item,true)).join('');
-      $('quick-choices').scrollLeft = 0;
+      $('quick-choices').replaceChildren();
     }
   }
 
@@ -139,7 +142,7 @@ function renderBrowse() {
     return normalize(text.join(' ')).includes(query);
   });
   const activeId = byApp ? route.app : route.style;
-  const active = matches.find(item => item.id === activeId) || matches[0];
+  const active = byApp ? appById.get(activeId) || all[0] : matches.find(item => item.id === activeId) || matches[0];
   renderChooser(matches, active);
   const state = galleryState(route.view,active?.id || '',true);
   lastGalleryState.set(route.view,state);
@@ -179,15 +182,22 @@ function followGalleryCase() {
 }
 
 function initBrowse() {
-  $('chooser-toggle').onclick = () => showChooser($('chooser-toggle').getAttribute('aria-expanded') !== 'true');
-  $('chooser-body').addEventListener('keydown', event => {
+  $('chooser-toggle').onclick = () => {
+    const open = $('chooser-toggle').getAttribute('aria-expanded') !== 'true';
+    if (open && route.view === 'apps' && (route.q || route.market)) change({q:'',market:''});
+    showChooser(open);
+  };
+  $('browse').querySelector('.browse-rail').addEventListener('keydown', event => {
     if (event.key === 'Escape' && $('browse').classList.contains('choosing')) {
       showChooser(false);
       $('chooser-toggle').focus();
     }
   });
-  $('chooser-search').oninput = event => change({q:event.target.value});
-  $('browse-region').onchange = event => change({market:event.target.value,app:''});
+  $('chooser-search').oninput = event => {
+    change({q:event.target.value});
+    if (route.view === 'apps' && window.matchMedia('(max-width:760px)').matches) showChooser(true,false);
+  };
+  $('browse-region').onchange = event => change({market:event.target.value});
   $('gallery-size').onclick = () => {
     largeGallery = !largeGallery;
     $('browse-grid').classList.toggle('large',largeGallery);
