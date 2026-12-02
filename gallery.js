@@ -1,6 +1,7 @@
 'use strict';
 
 let chooserListKey = null;
+const appPatternTags = new Map();
 let selectedGalleryKey = '';
 let galleryRows = [];
 let largeGallery = false;
@@ -67,16 +68,17 @@ function galleryCard(shot, style, index) {
   const art = closeup
     ? studyImage(shot,ref,layout?.box,title,index<3)
     : `<span class="gallery-original">${imageTag(shot,{original:true,eager:index<3})}</span>`;
-  const uiTag = !style && (shot.parts.find(part =>
-    /MBTI|라디오 버튼|체크박스|선택 상자|바텀시트|드롭다운|슬라이더|탭바|미리보기|액션 시트/.test(part)
-  ) || shot.parts[0]);
-  const caption = style ? `<div class="gallery-caption"><div class="gallery-byline">
+  const pattern = !style && appPatternTags.get(shot.id);
+  const caption = style ? `<div class="gallery-caption gallery-byline">
     <a href="${escapeHTML(urlFor(galleryState('apps',shot.app.id)).search)}" data-gallery-app="${shot.app.id}">${escapeHTML(shot.app.name)}</a>
-    <span aria-hidden="true"> · </span>${labels[shot.stage]}</div><h2>${escapeHTML(title)}</h2></div>` : '';
+  </div>` : '';
+  const tag = pattern ? `<div class="app-tag-row">
+    <a class="app-ui-tag" href="${escapeHTML(urlFor(galleryState('styles',pattern.id)).search)}" data-style-tag="${pattern.id}" aria-label="${escapeHTML(pattern.name+' 비교 보기')}">${escapeHTML(pattern.name)}</a>
+  </div>` : '';
   return `<article class="gallery-card" data-inspect-card="${shot.id}">
-    <button type="button" class="gallery-picture" style="--mat:${shot.mat};--media-ratio:${ratio}" data-action="inspect" data-id="${shot.id}" aria-expanded="false" aria-label="${escapeHTML(shot.app.name+' '+title+' 원본 펼치기')}"${uiTag ? ` aria-describedby="ui-tag-${shot.id}"` : ''}>
-      ${art}${uiTag ? `<span class="app-tag-row"><span class="app-ui-tag" id="ui-tag-${shot.id}">${escapeHTML(uiTag)}</span></span>` : ''}
-    </button>${caption}</article>`;
+    <button type="button" class="gallery-picture" style="--mat:${shot.mat};--media-ratio:${ratio}" data-action="inspect" data-id="${shot.id}" aria-expanded="false" aria-label="${escapeHTML(shot.app.name+' '+title+' 원본 펼치기')}">
+      ${art}
+    </button>${tag}${caption}</article>`;
 }
 
 function galleryExtras(style) {
@@ -187,6 +189,15 @@ function followGalleryCase() {
 }
 
 function initBrowse() {
+  // Prefer recognizable controls over broader page patterns when both apply.
+  const controls = ['radio','check','dropdown','range','tabs','switch','mbti','birthday','number','sheet','picker','preview','chip'];
+  const patterns = [...stylesById.values()];
+  for (const shot of shots) {
+    const matches = patterns.filter(pattern => pattern.screens.includes(shot));
+    const control = controls.map(id => matches.find(pattern => pattern.id === id)).find(Boolean);
+    const pattern = control || matches.find(match => match.references.has(shot.id)) || matches[0];
+    if (pattern) appPatternTags.set(shot.id,pattern);
+  }
   $('chooser-total').textContent = stylesById.size;
   fillSelect('browse-region',Object.entries(markets),'모든 지역',route.market);
   $('chooser-toggle').onclick = () => showChooser($('chooser-toggle').getAttribute('aria-expanded') !== 'true');
@@ -207,7 +218,7 @@ function initBrowse() {
     if ($('browse-grid').contains(inspection?.cell || null)) placeAfterRow(inspection.grid,inspection.cell,inspection.panel,'[data-inspect-card]');
   };
   $('browse').addEventListener('click', event => {
-    const link = event.target.closest('a[data-choice],a[data-gallery-app]');
+    const link = event.target.closest('a[data-choice],a[data-gallery-app],a[data-style-tag]');
     if (link) {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button !== 0) return;
       event.preventDefault();
@@ -216,8 +227,8 @@ function initBrowse() {
         return;
       }
       showChooser(false);
-      change(galleryState('styles',link.dataset.choice,true),{method:'push',scroll:true});
-      if (window.matchMedia('(max-width:760px)').matches) $('gallery-title').focus({preventScroll:true});
+      change(galleryState('styles',link.dataset.styleTag || link.dataset.choice,!link.dataset.styleTag),{method:'push',scroll:true});
+      if (link.dataset.styleTag || window.matchMedia('(max-width:760px)').matches) $('gallery-title').focus({preventScroll:true});
     } else if (event.target.closest('[data-clear-chooser]')) {
       change({q:'',market:''},{scroll:route.view === 'apps'});
       $(route.view === 'apps' ? 'app-gallery-search' : 'chooser-search').focus();
