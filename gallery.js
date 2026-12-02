@@ -1,6 +1,7 @@
 'use strict';
 
 let chooserListKey = '';
+let appListScroll = 0;
 let selectedGalleryKey = '';
 let galleryRows = [];
 let largeGallery = false;
@@ -22,13 +23,24 @@ function galleryState(view, id, keepSearch=false) {
 function choiceLink(item, quick=false) {
   const url = urlFor(galleryState(route.view,item.id,true));
   const count = quick ? '' : `<span class="choice-count" aria-hidden="true">${item.screens.length}</span>`;
-  return `<a href="${escapeHTML(url.search)}" data-choice="${item.id}" class="gallery-choice"><span>${escapeHTML(item.name)}</span>${count}</a>`;
+  const thumb = route.view === 'apps' && !quick
+    ? `<span class="app-choice-preview" aria-hidden="true" style="--mat:${item.screens[0].mat}"><img src="${escapeHTML(item.screens[0].thumb)}" alt="" loading="lazy" decoding="async"></span>`
+    : '';
+  return `<a href="${escapeHTML(url.search)}" data-choice="${item.id}" class="gallery-choice">${thumb}<span class="choice-name">${escapeHTML(item.name)}</span>${count}</a>`;
 }
 
 function showChooser(open) {
+  const options = $('browse-options');
+  const mobileApps = route.view === 'apps' && window.matchMedia('(max-width:760px)').matches;
+  if (mobileApps && !open && $('browse').classList.contains('choosing')) appListScroll = options.scrollTop;
   $('browse').classList.toggle('choosing', open);
   $('chooser-toggle').setAttribute('aria-expanded', String(open));
-  if (open) $('chooser-search').focus({preventScroll:true});
+  if (open && mobileApps) {
+    options.scrollTop = appListScroll;
+    $('chooser-toggle').focus({preventScroll:true});
+  } else if (open) {
+    $('chooser-search').focus({preventScroll:true});
+  }
 }
 
 function renderChooser(matches, active) {
@@ -59,11 +71,18 @@ function renderChooser(matches, active) {
     }
     $('browse-options').innerHTML = options;
     $('browse-options').scrollTop = 0;
+    if (byApp) {
+      appListScroll = 0;
+      $('quick-choices').innerHTML = matches.slice(0,6).map(item => choiceLink(item,true)).join('');
+      $('quick-choices').scrollLeft = 0;
+    }
   }
 
-  const shortcuts = byApp ? matches.slice(0,6) : ['tabs','radio','check','mbti','birthday','grid','sheet'].map(id => matches.find(item => item.id === id)).filter(Boolean);
-  const quick = active ? [active,...shortcuts.filter(item => item !== active)] : shortcuts;
-  $('quick-choices').innerHTML = quick.map(item => choiceLink(item,true)).join('');
+  if (!byApp) {
+    const shortcuts = ['tabs','radio','check','mbti','birthday','grid','sheet'].map(id => matches.find(item => item.id === id)).filter(Boolean);
+    const quick = active ? [active,...shortcuts.filter(item => item !== active)] : shortcuts;
+    $('quick-choices').innerHTML = quick.map(item => choiceLink(item,true)).join('');
+  }
   for (const link of $('browse').querySelectorAll('[data-choice]')) {
     if (link.dataset.choice === active?.id) link.setAttribute('aria-current','true');
     else link.removeAttribute('aria-current');
@@ -132,7 +151,7 @@ function renderBrowse() {
   selectedGalleryKey = key;
   const options = $('browse-options');
   const currentLink = options.querySelector('[aria-current]');
-  if (currentLink && options.clientHeight) {
+  if (!byApp && currentLink && options.clientHeight) {
     const bounds = options.getBoundingClientRect();
     const row = currentLink.getBoundingClientRect();
     if (row.top < bounds.top) options.scrollTop += row.top-bounds.top;
@@ -183,9 +202,13 @@ function initBrowse() {
       event.preventDefault();
       const state = link.dataset.galleryApp ? galleryState('apps',link.dataset.galleryApp) : galleryState(route.view,link.dataset.choice,true);
       const fromMobile = window.matchMedia('(max-width:760px)').matches;
+      const changingApp = route.view === 'apps' && Boolean(link.dataset.choice);
+      const title = $('gallery-title');
+      const mast = document.querySelector('.masthead');
+      const galleryAboveViewport = title.getBoundingClientRect().top < mast.getBoundingClientRect().bottom;
       showChooser(false);
-      change(state,{method:'push',scroll:true});
-      if (fromMobile || link.dataset.galleryApp) $('gallery-title').focus({preventScroll:true});
+      change(state,{method:'push',scroll:!changingApp || galleryAboveViewport});
+      if (fromMobile || link.dataset.galleryApp) title.focus({preventScroll:true});
     } else if (event.target.closest('[data-clear-chooser]')) {
       change({q:'',market:''});
       $('chooser-search').focus();

@@ -106,3 +106,22 @@ body[data-view=styles] .gallery-picture {aspect-ratio:clamp(.95,var(--media-rati
   .gallery-byline {font-size:.78rem}
   #browse-grid .inline-inspector {scroll-margin-top:72px}
 }
+
+body[data-view=apps] #browse-options .gallery-choice {
+  justify-content:flex-start;
+  gap:10px;
+  min-height:52px;
+  padding:6px 8px;
+}
+.app-choice-preview {
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:39px;
+  flex:none;
+  border-radius:5px;
+  overflow:hidden;
+  background:color-mix(in srgb,var(--mat) 70%,#eeebf0);
+}
+.app-choice-preview img {width:100%;height:100%;object-fit:contain}
+body[data-view=apps] #browse-options .choice-count {margin-left:auto}
